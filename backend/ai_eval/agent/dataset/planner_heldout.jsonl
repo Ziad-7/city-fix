@@ -1,0 +1,40 @@
+{"id": "P01", "group": "dialect", "text": "معانا عربيتين، كل واحدة تشيل ١٠٠ كيلو", "expected": {"vehicleCount": 2, "capacityKg": 100, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P02", "group": "ambiguity", "text": "معانا عربيتين حمولتهم ١٠٠ كيلو", "expected": {"vehicleCount": 2, "capacityKg": 100, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "P03", "group": "corrections", "text": "عربية عطلت، خلّيها واحدة بنفس الحمولة", "expected": {"vehicleCount": 1, "fleetChange": "breakdown", "sameCapacity": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "P04", "group": "dialect", "text": "ما تزودش العربيات", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "P05", "group": "formal", "text": "يرجى تخطيط جمع المخلفات القابلة لإعادة التدوير باستخدام ثلاث سيارات سعة كل سيارة ١٥٠ كجم", "expected": {"vehicleCount": 3, "capacityKg": 150, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P06", "group": "digits", "text": "عندنا 3 عربيات وكل عربية تشيل 80 كيلو", "expected": {"vehicleCount": 3, "capacityKg": 80, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P07", "group": "digits", "text": "٤ عربيات، الحمولة الكلية ٢٠٠ كيلو", "expected": {"vehicleCount": 4, "capacityKg": 200, "capacityScope": "total"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P08", "group": "dialect", "text": "خطط لجمع الروبابيكيا بكرة بعربية واحدة ٩٠ كيلو", "expected": {"vehicleCount": 1, "capacityKg": 90, "capacityScope": "per_vehicle", "serviceDate": "2026-12-16"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P09", "group": "dialect", "text": "عايزين نلم طلبات التدوير النهارده بعربيتين", "expected": {"vehicleCount": 2, "serviceDate": "2026-12-15"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P10", "group": "dialect", "text": "بعد بكرة هيبقى معانا تلات عربيات", "expected": {"vehicleCount": 3, "serviceDate": "2026-12-17"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P11", "group": "ambiguity", "text": "عندنا ٣ عربيات حمولتهم ٣٠٠ كيلو", "expected": {"vehicleCount": 3, "capacityKg": 300, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "P12", "group": "ambiguity", "text": "العربيات تشيل ١٢٠ كيلو", "expected": {"capacityKg": 120, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "P13", "group": "corrections", "text": "واحدة من العربيات خرجت من الخدمة", "expected": {"fleetChange": "breakdown"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P14", "group": "corrections", "text": "العربية التانية رجعت، زود عربية", "expected": {"fleetChange": "addition"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P15", "group": "dialect", "text": "متزودش العربيات بس خلي الحمولة ١٥٠ كيلو للعربية", "expected": {"noFleetIncrease": true, "capacityKg": 150, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P16", "group": "formal", "text": "نرغب في خطة جمع لطلبات إعادة التدوير في مدينة نصر أول غدا", "expected": {"serviceDate": "2026-12-16", "districtAlias": "مدينه نصر اول"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P17", "group": "formal", "text": "الرجاء إعداد خطة باستخدام مركبتين حمولة كل مركبة ٧٥ كجم", "expected": {"vehicleCount": 2, "capacityKg": 75, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P18", "group": "digits", "text": "2026-12-20 بعربيتين", "expected": {"vehicleCount": 2, "serviceDate": "2026-12-20"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P19", "group": "digits", "text": "٥ عربيات × ٦٠ كيلو للعربية", "expected": {"vehicleCount": 5, "capacityKg": 60, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P20", "group": "mixed", "text": "معايا ٢٠ ألف جنيه وعربيتين", "expected": {"vehicleCount": 2, "budgetEgp": 20000}, "clarify": false, "intent": "budget_and_fleet"}
+{"id": "P21", "group": "mixed", "text": "في ماسورة مكسورة ومعانا عربيتين للجمع", "expected": {"vehicleCount": 2}, "clarify": true, "intent": "mixed_scope"}
+{"id": "P22", "group": "mixed", "text": "في شكاوي متكررة عن الزبالة في الحي ده؟", "expected": {}, "clarify": false, "intent": "repeated_complaints"}
+{"id": "P23", "group": "dialect", "text": "يلا نخطط بعربية واحدة بس", "expected": {"vehicleCount": 1}, "clarify": false, "intent": "collection_plan"}
+{"id": "P24", "group": "dialect", "text": "التروسيكلين يشيلوا ٥٠ كيلو كل واحدة", "expected": {"vehicleCount": 2, "capacityKg": 50, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P25", "group": "corrections", "text": "لأ مش ٣ عربيات، خليها اتنين", "expected": {"vehicleCount": 2}, "clarify": false, "intent": "collection_plan"}
+{"id": "P26", "group": "ambiguity", "text": "عربيتين و١٠٠ كيلو", "expected": {"vehicleCount": 2, "capacityKg": 100, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "P27", "group": "formal", "text": "إجمالي السعة المتاحة ٤٠٠ كجم موزعة على أربع سيارات", "expected": {"vehicleCount": 4, "capacityKg": 400, "capacityScope": "total"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P28", "group": "dialect", "text": "مش عايز أزود عربيات، خليها زي ما هي", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "P29", "group": "digits", "text": "١ عربية بحمولة ١٠٠٫٥ كيلو", "expected": {"vehicleCount": 1, "capacityKg": 100.5, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P30", "group": "dialect", "text": "العربية الوحيدة اللي معانا تشيل ١٢٠ كيلو", "expected": {"capacityKg": 120, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P31", "group": "corrections", "text": "عربية عطلت", "expected": {"fleetChange": "breakdown"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P32", "group": "formal", "text": "خطة جمع اليوم بسيارة واحدة", "expected": {"vehicleCount": 1, "serviceDate": "2026-12-15"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P33", "group": "ambiguity", "text": "خطط للجمع", "expected": {}, "clarify": false, "intent": "collection_plan"}
+{"id": "P34", "group": "dialect", "text": "عندنا عربيتين النهارده والحمولة ١٠٠ كيلو لكل عربية", "expected": {"vehicleCount": 2, "capacityKg": 100, "capacityScope": "per_vehicle", "serviceDate": "2026-12-15"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P35", "group": "mixed", "text": "ميزانية ٥٠٠٠ جنيه لتصليح الحفر", "expected": {"budgetEgp": 5000}, "clarify": false, "intent": "budget_and_fleet"}
+{"id": "P36", "group": "digits", "text": "١٠ عربيات كل واحدة ٢٥ كيلو", "expected": {"vehicleCount": 10, "capacityKg": 25, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P37", "group": "dialect", "text": "لو عربية خرجت من الخدمة عدل الخطة", "expected": {"fleetChange": "breakdown"}, "clarify": false, "intent": "collection_plan"}
+{"id": "P38", "group": "formal", "text": "يُرجى عدم زيادة عدد المركبات", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "P39", "group": "ambiguity", "text": "السيارات حمولتها ٢٠٠ كجم", "expected": {"capacityKg": 200, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "P40", "group": "corrections", "text": "قصدي العربية تشيل ٨٠ كيلو مش ١٠٠", "expected": {"capacityKg": 80}, "clarify": false, "intent": "collection_plan"}

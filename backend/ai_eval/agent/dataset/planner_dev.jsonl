@@ -1,0 +1,3 @@
+{"id": "D01", "group": "dialect", "text": "عربيتين كل عربية ٧٠ كيلو", "expected": {"vehicleCount": 2, "capacityKg": 70, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "D02", "group": "ambiguity", "text": "عربيتين حمولتهم ٧٠ كيلو", "expected": {"vehicleCount": 2, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "D03", "group": "digits", "text": "٢ عربيات بكرة", "expected": {"vehicleCount": 2, "serviceDate": "2026-12-16"}, "clarify": false, "intent": "collection_plan"}

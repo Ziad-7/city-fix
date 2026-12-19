@@ -17,7 +17,7 @@ def optimize_pickups(db: Session, claims: dict, request) -> dict:
         raise HTTPException(422, "pickupIds must be unique and contain 1..100 ids")
     depot = request.depot.model_dump()
     try:
-        from ortools.constraint_solver import pywrapcp, routing_enums_pb2  # type: ignore[import-untyped]
+        import ortools.constraint_solver.pywrapcp  # type: ignore[import-untyped]  # noqa: F401
     except ImportError as error:
         raise HTTPException(503, "OR-Tools is unavailable") from error
     rows = db.query(RecyclingPickup).filter(RecyclingPickup.id.in_(ids)).all()
@@ -50,9 +50,46 @@ def optimize_pickups(db: Session, claims: dict, request) -> dict:
             raise HTTPException(422, "pickup requires positive estimated item weight")
         kg = sum(weights)
         demand_grams.append(math.ceil(kg * 1000))
-    locations = [(depot["lat"], depot["lng"])] + [(p.lat, p.lng) for p in pickups]
+    stops = [SolverStop(p.id, p.lat, p.lng, grams) for p, grams in zip(pickups, demand_grams, strict=True)]
+    try:
+        return solve_cvrp(stops, (depot["lat"], depot["lng"]), request.vehicleCount, request.capacityKg)
+    except SolverUnavailable as error:
+        raise HTTPException(503, "OR-Tools is unavailable") from error
+
+
+class SolverUnavailable(RuntimeError):
+    """OR-Tools could not be imported."""
+
+
+class SolverStop:
+    """One routable stop with an integer demand in grams (solver-compatible units)."""
+
+    __slots__ = ("id", "lat", "lng", "grams")
+
+    def __init__(self, id: str, lat: float, lng: float, grams: int):
+        self.id, self.lat, self.lng, self.grams = id, lat, lng, grams
+
+
+def solve_cvrp(
+    stops: list[SolverStop], depot: tuple[float, float], vehicle_count: int, capacity_kg: float, time_limit_s: int = 3
+) -> dict:
+    """Pure OR-Tools CVRP over validated stops. Shared by the admin preview and the CityCycle agent tool."""
+    try:
+        from ortools.constraint_solver import pywrapcp, routing_enums_pb2  # type: ignore[import-untyped]
+    except ImportError as error:
+        raise SolverUnavailable("OR-Tools is unavailable") from error
+    if not stops:
+        return {
+            "algorithm": "ortools",
+            "distanceModel": "haversine",
+            "routes": [],
+            "unassignedPickupIds": [],
+            "totalDistanceMeters": 0,
+        }
+    demand_grams = [s.grams for s in stops]
+    locations = [depot] + [(s.lat, s.lng) for s in stops]
     distance = [[round(haversine_m(*a, *b)) for b in locations] for a in locations]
-    manager = pywrapcp.RoutingIndexManager(len(locations), request.vehicleCount, 0)
+    manager = pywrapcp.RoutingIndexManager(len(locations), vehicle_count, 0)
     routing = pywrapcp.RoutingModel(manager)
 
     def distance_callback(from_index, to_index):
@@ -66,19 +103,19 @@ def optimize_pickups(db: Session, claims: dict, request) -> dict:
         return 0 if node == 0 else demand_grams[node - 1]
 
     demand_idx = routing.RegisterUnaryTransitCallback(demand_callback)
-    capacities = [math.floor(request.capacityKg * 1000)] * request.vehicleCount
+    capacities = [math.floor(capacity_kg * 1000)] * vehicle_count
     routing.AddDimensionWithVehicleCapacity(demand_idx, 0, capacities, True, "Capacity")
     for node in range(1, len(locations)):
         routing.AddDisjunction([manager.NodeToIndex(node)], 10**12)
     params = pywrapcp.DefaultRoutingSearchParameters()
     params.first_solution_strategy = routing_enums_pb2.FirstSolutionStrategy.PATH_CHEAPEST_ARC
     params.local_search_metaheuristic = routing_enums_pb2.LocalSearchMetaheuristic.GUIDED_LOCAL_SEARCH
-    params.time_limit.FromSeconds(3)
+    params.time_limit.FromSeconds(time_limit_s)
     params.sat_parameters.num_search_workers = 1
     solution = routing.SolveWithParameters(params)
     routes, served = [], set()
     if solution:
-        for vehicle in range(request.vehicleCount):
+        for vehicle in range(vehicle_count):
             index = routing.Start(vehicle)
             nodes, load, route_distance = [], 0, 0
             previous = 0
@@ -95,15 +132,13 @@ def optimize_pickups(db: Session, claims: dict, request) -> dict:
                 routes.append(
                     {
                         "vehicleIndex": vehicle,
-                        "pickupIds": [pickups[i].id for i in nodes],
+                        "pickupIds": [stops[i].id for i in nodes],
                         "loadKg": round(load / 1000, 3),
                         "distanceMeters": route_distance,
-                        "stops": [
-                            {"pickupId": pickups[i].id, "lat": pickups[i].lat, "lng": pickups[i].lng} for i in nodes
-                        ],
+                        "stops": [{"pickupId": stops[i].id, "lat": stops[i].lat, "lng": stops[i].lng} for i in nodes],
                     }
                 )
-    unassigned = [pickups[i].id for i in range(len(pickups)) if i not in served]
+    unassigned = [stops[i].id for i in range(len(stops)) if i not in served]
     return {
         "algorithm": "ortools",
         "distanceModel": "haversine",

@@ -534,3 +534,148 @@ class PushDelivery(Base):
         UniqueConstraint("notification_id", "push_token_id", name="uq_push_delivery_notification_token"),
         Index("idx_push_delivery_pending", "status", "next_attempt_at"),
     )
+
+
+# --- CityBrain multi-agent planning (see docs/agent-status.md) ---------------------------------
+
+
+class AgentRun(Base):
+    """One bounded CityBrain run (collection plan, scenario, advisory or explanation)."""
+
+    __tablename__ = "agent_runs"
+
+    id = Column(String(40), primary_key=True)  # RUN-<hex>
+    actor_id = Column(String(50), nullable=False)
+    kind = Column(String(20), nullable=False)  # collection, scenario, advisory, findings, clarification
+    intent = Column(String(40), nullable=False)
+    status = Column(String(20), nullable=False)  # running, needs_input, ready, degraded, failed
+    source = Column(String(10), nullable=False)  # model, mixed, fallback
+    reason_code = Column(String(60), nullable=True)
+    district = Column(String(100), nullable=True)
+    parent_run_id = Column(String(40), nullable=True)
+    idempotency_key = Column(String(100), nullable=True)
+    request_hash = Column(String(64), nullable=False)
+    request = Column(JSON, nullable=False)  # canonical, confirmed request (no personal data)
+    result = Column(JSON, nullable=True)  # public response body
+    trace = Column(JSON, nullable=False, default=list)  # redacted handoffs, no chain-of-thought
+    usage = Column(JSON, nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    completed_at = Column(DateTime, nullable=True)
+
+    __table_args__ = (
+        UniqueConstraint("actor_id", "idempotency_key", name="uq_agent_run_actor_key"),
+        Index("idx_agent_run_created", "created_at"),
+    )
+
+
+class AgentTask(Base):
+    """A specialist task inside a run; at most one accepted terminal result."""
+
+    __tablename__ = "agent_tasks"
+
+    id = Column(String(40), primary_key=True)
+    run_id = Column(String(40), ForeignKey("agent_runs.id"), nullable=False)
+    parent_task_id = Column(String(40), nullable=True)
+    role = Column(String(20), nullable=False)  # citybrain, cityops, citycycle, fixfirst
+    status = Column(String(20), nullable=False)  # pending, running, completed, needs_input, blocked, failed
+    context_version = Column(Integer, nullable=False)
+    provenance = Column(String(10), nullable=False)  # model, fallback
+    failure_code = Column(String(60), nullable=True)
+    result = Column(JSON, nullable=True)
+    budget_used = Column(JSON, nullable=True)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    completed_at = Column(DateTime, nullable=True)
+
+    __table_args__ = (Index("idx_agent_task_run", "run_id"),)
+
+
+class AgentMessage(Base):
+    """Structured inter-agent message (routing metadata is server-assigned)."""
+
+    __tablename__ = "agent_messages"
+
+    id = Column(String(40), primary_key=True)
+    run_id = Column(String(40), ForeignKey("agent_runs.id"), nullable=False)
+    task_id = Column(String(40), nullable=False)
+    sender = Column(String(20), nullable=False)
+    recipient = Column(String(20), nullable=False)
+    message_type = Column(String(20), nullable=False)  # task, result, correction
+    context_version = Column(Integer, nullable=False)
+    snapshot_fingerprint = Column(String(64), nullable=True)
+    evidence_refs = Column(JSON, nullable=False, default=list)
+    body = Column(JSON, nullable=False)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+
+    __table_args__ = (Index("idx_agent_message_run", "run_id"),)
+
+
+class AgentPlan(Base):
+    """Immutable collection-plan revision; only status/approval fields change after insert."""
+
+    __tablename__ = "agent_plans"
+
+    id = Column(String(40), primary_key=True)  # PLN-<hex>
+    run_id = Column(String(40), ForeignKey("agent_runs.id"), nullable=False)
+    lineage_id = Column(String(40), nullable=False)  # first plan id of a replan chain
+    revision = Column(Integer, nullable=False)
+    parent_plan_id = Column(String(40), nullable=True)
+    district = Column(String(100), nullable=False)
+    service_date = Column(String(10), nullable=False)
+    is_simulation = Column(Boolean, nullable=False, default=False)
+    status = Column(String(20), nullable=False)  # draft, approved, rejected, superseded, simulation
+    snapshot_fingerprint = Column(String(64), nullable=False)
+    snapshot = Column(JSON, nullable=False)  # frozen candidate snapshot (ids, ages, grams, coordinates)
+    body = Column(JSON, nullable=False)  # public plan (alternatives, comparison, summary)
+    artifact_hashes = Column(JSON, nullable=False)  # {policy: sha256}
+    selected_policy = Column(String(30), nullable=True)
+    expires_at = Column(DateTime, nullable=False)
+    decided_by = Column(String(50), nullable=True)
+    decided_at = Column(DateTime, nullable=True)
+    decision_key = Column(String(100), nullable=True)
+    decision_comment = Column(String(500), nullable=True)
+    version = Column(Integer, nullable=False, default=1)  # optimistic concurrency guard
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+
+    __table_args__ = (
+        UniqueConstraint("lineage_id", "revision", name="uq_agent_plan_revision"),
+        Index("idx_agent_plan_district", "district", "status"),
+    )
+
+
+class AgentEvent(Base):
+    """Proactive operational event (first source: overdue work orders); one row per episode."""
+
+    __tablename__ = "agent_events"
+
+    id = Column(String(40), primary_key=True)
+    event_key = Column(String(200), nullable=False, unique=True)  # source:type:entity:episode
+    source = Column(String(40), nullable=False)
+    event_type = Column(String(40), nullable=False)
+    entity_id = Column(String(50), nullable=False)
+    department_id = Column(String(100), nullable=True)
+    district = Column(String(100), nullable=True)
+    status = Column(String(20), nullable=False)  # open, dismissed, resolved
+    synthetic = Column(Boolean, nullable=False, default=False)
+    evidence = Column(JSON, nullable=False)
+    advisory = Column(JSON, nullable=True)
+    run_id = Column(String(40), nullable=True)
+    attempts = Column(Integer, nullable=False, default=0)
+    detected_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now)
+
+
+class AssistantConversation(Base):
+    """Citizen FixFirst conversation: short-term memory bound to its owner, with expiry."""
+
+    __tablename__ = "assistant_conversations"
+
+    id = Column(String(40), primary_key=True)
+    owner_id = Column(String(50), ForeignKey("profiles.id"), nullable=False)
+    draft_version = Column(Integer, nullable=False, default=0)
+    state = Column(JSON, nullable=False)  # confirmed fields, draft, recent turns (bounded)
+    submitted_report_id = Column(String(50), nullable=True)
+    expires_at = Column(DateTime, nullable=False)
+    created_at = Column(DateTime, nullable=False, default=utc_now)
+    updated_at = Column(DateTime, nullable=False, default=utc_now)
+
+    __table_args__ = (Index("idx_assistant_conversation_owner", "owner_id"),)

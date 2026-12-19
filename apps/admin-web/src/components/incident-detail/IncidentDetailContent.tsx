@@ -1,5 +1,6 @@
 'use client';
 
+import { CitizenUpdateCard } from './CitizenUpdateCard';
 import { useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -306,6 +307,9 @@ export default function IncidentDetailContent({
               />
             )}
           </Card>
+
+          {/* Personal message to reporters and followers */}
+          <CitizenUpdateCard incidentId={incident.id} canAct={canAct} />
 
           {/* Work order card */}
           <WorkOrderCard

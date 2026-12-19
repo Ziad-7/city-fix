@@ -24,6 +24,7 @@ import { EmergencyBox } from '@/ui/Hotlines';
 import { ToggleRow } from '@/ui/controls';
 import { QueuedNotice } from '@/ui/QueuedNotice';
 import { Icon } from '@/ui/Icon';
+import { AssistantPanel } from './AssistantPanel';
 import { AiSuggestion, AlreadyReportedNote, CategoryRow, DuplicatePanel, LocationCard, PhotoSlots, VoiceRow, type TriageState } from './parts';
 
 const isCategoryId = (v: string | null): v is CategoryId => !!v && CATEGORIES.some((c) => c.id === v);
@@ -257,6 +258,18 @@ export function ReportForm() {
             {!triage?.emergency && detectEmergency(trimmed) ? <EmergencyBox /> : null}
             {errors.categoryId ? <span className="a-err" role="alert">{errors.categoryId}</span> : null}
           </section>
+
+          {API_MODE === 'api' ? (
+            <AssistantPanel
+              pin={locState === 'gps' ? { lat: place.lat, lng: place.lng } : null}
+              address={place.address}
+              onUseDraft={(draft) => {
+                setDescription(draft.textAr);
+                setErrors((er) => ({ ...er, description: undefined }));
+                if (isCategoryId(draft.categoryId)) setManualCategory(draft.categoryId);
+              }}
+            />
+          ) : null}
 
           <section className="ftc-card r-sec" aria-labelledby="h-desc">
             <h2 className="w-h3" id="h-desc">{tr('وصف المشكلة', 'Describe the problem')}</h2>

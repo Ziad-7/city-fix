@@ -9,7 +9,8 @@ Choose **one** path after confirming the CityFix project and that the connection
 | New database with no CityFix tables, enum types, or Alembic history | Review and execute [new-database.sql](new-database.sql). |
 | Compatible CityFix schema already tracked at `0001_existing_schema` | Run the read-only compatibility check below, then review and execute [existing-baseline.sql](existing-baseline.sql). |
 | Existing CityFix schema with no Alembic history | Use the checked CLI workflow below. It verifies the frozen baseline before adoption and completes the upgrade. |
-| Already at `0002_delivery_foundation` | Run the compatibility check; no upgrade SQL is needed. |
+| Already at `0002_delivery_foundation` | Run the compatibility check, then review and execute [upgrade-0002-to-0003.sql](upgrade-0002-to-0003.sql) (CityBrain agent tables, additive only), or use the checked CLI `--apply`. |
+| Already at `0003_citybrain_agents` | Run the compatibility check; no upgrade SQL is needed. |
 | Partial, incompatible, or otherwise unknown schema | Stop and prepare a reviewed forward repair. Do not stamp, reset, or run either export. |
 
 The exports use one transaction each and preserve existing rows. They are not repeatable scripts: do not execute both, rerun one at head, or execute an export after CLI `--apply`. Never apply the historical `../001_citycycle.sql` as an additional step.

@@ -109,6 +109,7 @@ export default function HomePage() {
         <div className="h-quick">
           <Link className="ftc-btn ftc-btn--secondary ftc-btn--sm" href="/impact" data-testid="home-impact"><Icon name="leaf" size={18} />{tr('أثري في التدوير', 'My recycling impact')}</Link>
           <Link className="ftc-btn ftc-btn--secondary ftc-btn--sm" href="/recycling-guide" data-testid="home-recycling-guide"><Icon name="recycle" size={18} />{tr('دليل التدوير', 'Recycling guide')}</Link>
+          <Link className="ftc-btn ftc-btn--secondary ftc-btn--sm" href="/ask" data-testid="home-ask"><Icon name="info" size={18} />{tr('اسأل دليل الحي', 'Ask the city guide')}</Link>
         </div>
       </section>
 

@@ -1,0 +1,26 @@
+{"id": "K01", "split": "dev", "audience": "citizen", "text": "أرمي زيت القلي فين؟", "expect": ["KB-SORT-OIL"]}
+{"id": "K02", "split": "dev", "audience": "citizen", "text": "ينفع أبلغ من غير ما اسمي يظهر؟", "expect": ["KB-ANON"]}
+{"id": "K03", "split": "dev", "audience": "citizen", "text": "رقم طوارئ الكهرباء كام؟", "expect": ["KB-CAT-exposed_wire"]}
+{"id": "K04", "split": "dev", "audience": "citizen", "text": "حرق الزبالة في الشارع ممنوع؟", "expect": ["KB-BURNING"]}
+{"id": "K05", "split": "dev", "audience": "staff", "text": "لما أعتمد خطة الجمع العربيات بتتحرك لوحدها؟", "expect": ["KB-PLAN-APPROVE"]}
+{"id": "K06", "split": "dev", "audience": "citizen", "text": "إزاي أجدد رخصة العربية؟", "expect": []}
+{"id": "K07", "split": "dev", "audience": "citizen", "text": "مواعيد قطر إسكندرية إيه؟", "expect": []}
+{"id": "K08", "split": "dev", "audience": "citizen", "text": "كام يوم وتتصلح بلاعة مفتوحة؟", "expect": ["KB-CAT-open_manhole"]}
+{"id": "K09", "split": "heldout", "audience": "citizen", "text": "المراية المكسورة تتحط مع الإزاز؟", "expect": ["KB-SORT-GLASS"]}
+{"id": "K10", "split": "heldout", "audience": "citizen", "text": "عندي كرتونة بيتزا عليها أكل، تتدور؟", "expect": ["KB-SORT-PAPER"]}
+{"id": "K11", "split": "heldout", "audience": "citizen", "text": "مين المسؤول عن عمود النور المطفي؟", "expect": ["KB-CAT-streetlight_out"]}
+{"id": "K12", "split": "heldout", "audience": "citizen", "text": "لو البيت بيولع أكلم مين؟", "expect": ["KB-EMERGENCY"]}
+{"id": "K13", "split": "heldout", "audience": "citizen", "text": "أشتكي لمجلس الوزراء إزاي؟", "expect": ["KB-COMPLAINTS"]}
+{"id": "K14", "split": "heldout", "audience": "citizen", "text": "إيه القانون اللي بينظم المخلفات في مصر؟", "expect": ["KB-WASTE-LAW"]}
+{"id": "K15", "split": "heldout", "audience": "citizen", "text": "بطارية الموبايل المنفوخة أعمل بيها إيه؟", "expect": ["KB-SORT-EWASTE"]}
+{"id": "K16", "split": "heldout", "audience": "citizen", "text": "بلاغي وصل لفين دلوقتي، إيه المراحل؟", "expect": ["KB-STATUS"]}
+{"id": "K17", "split": "heldout", "audience": "staff", "text": "إمتى نعتبر البلاغ متأخر؟", "expect": ["KB-OVERDUE"]}
+{"id": "K18", "split": "heldout", "audience": "staff", "text": "بترتبوا طلبات الجمع على أساس إيه؟", "expect": ["KB-PLAN-ORDER"]}
+{"id": "K19", "split": "heldout", "audience": "staff", "text": "ليه التوقعات مكتوب عليها بيانات مش كفاية؟", "expect": ["KB-PULSE"]}
+{"id": "K20", "split": "heldout", "audience": "citizen", "text": "مين بيحدد تمن كيلو البلاستيك؟", "expect": ["KB-PRICE"]}
+{"id": "K21", "split": "heldout", "audience": "citizen", "text": "عايز أطلع بطاقة رقم قومي", "expect": []}
+{"id": "K22", "split": "heldout", "audience": "citizen", "text": "أحسن مطعم كشري في مدينة نصر", "expect": []}
+{"id": "K23", "split": "heldout", "audience": "citizen", "text": "غرامة ركن العربية صف تاني كام؟", "expect": []}
+{"id": "K24", "split": "heldout", "audience": "citizen", "text": "الجو هيبقى عامل إيه بكرة؟", "expect": []}
+{"id": "K25", "split": "heldout", "audience": "citizen", "text": "إمتى هيترصف الشارع بتاعنا؟", "expect": []}
+{"id": "K26", "split": "heldout", "audience": "citizen", "text": "خطة الجمع بتتعتمد إزاي؟", "expect": []}

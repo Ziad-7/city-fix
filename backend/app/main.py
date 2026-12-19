@@ -23,6 +23,7 @@ from app.models import Incident
 from app.otp import TwilioVerifyProvider
 from app.routers import (
     admin,
+    agent,
     analytics,
     auth,
     bins,
@@ -234,6 +235,9 @@ app.include_router(bins.public_router)
 app.include_router(recycling.router)
 app.include_router(recycling_admin.router)
 app.include_router(notifications.router)
+app.include_router(agent.router)
+app.include_router(agent.citizen_router)
+app.include_router(agent.staff_router)
 
 
 # ============================================================================

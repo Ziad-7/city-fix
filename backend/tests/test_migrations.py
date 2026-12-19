@@ -5,7 +5,7 @@ import pytest
 from sqlalchemy import create_engine, inspect
 
 from app.models import Base
-from scripts.migrate import _project_matches, baseline_schema_differences
+from scripts.migrate import HEAD_REVISION, _project_matches, baseline_schema_differences
 
 
 def test_baseline_schema_checker_detects_missing_table():
@@ -107,10 +107,7 @@ def test_populated_compatible_postgres_baseline_is_adopted_without_changing_ids(
                 conn.execute(text("SELECT id FROM profiles WHERE id='preserved-profile-id'")).scalar_one()
                 == "preserved-profile-id"
             )
-            assert (
-                conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one()
-                == "0002_delivery_foundation"
-            )
+            assert conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one() == HEAD_REVISION
     finally:
         engine.dispose()
         with psycopg.connect(admin.render_as_string(hide_password=False), autocommit=True) as conn:
@@ -252,5 +249,44 @@ def test_postgres_migration_check_refuses_equivalent_labels_under_forged_enum_na
         monkeypatch.setenv("CITYFIX_DATABASE_URL", rendered)
         assert main(["--check", "--expected-project-ref", "local"]) == 1
     finally:
+        with psycopg.connect(admin.render_as_string(hide_password=False), autocommit=True) as conn:
+            conn.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database_name)))
+
+
+def test_delivery_revision_upgrades_to_citybrain_head(monkeypatch, capsys):
+    """A database already at 0002 passes --check, then --apply adds only the CityBrain tables."""
+    source_url = os.getenv("CITYFIX_TEST_POSTGRES_URL")
+    if not source_url:
+        pytest.skip("disposable PostgreSQL is not configured")
+    import psycopg
+    from psycopg import sql
+    from sqlalchemy.engine import make_url
+
+    from alembic import command
+    from scripts.migrate import AGENT_TABLES, _alembic_config, main
+
+    base = make_url(source_url)
+    database_name = f"member4_{uuid.uuid4().hex[:12]}"
+    admin = base.set(drivername="postgresql", database="postgres")
+    with psycopg.connect(admin.render_as_string(hide_password=False), autocommit=True) as conn:
+        conn.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database_name)))
+    test_url = base.set(database=database_name)
+    url = test_url.render_as_string(hide_password=False)
+    engine = create_engine(test_url)
+    try:
+        command.upgrade(
+            _alembic_config(url.replace("postgresql://", "postgresql+psycopg://")), "0002_delivery_foundation"
+        )
+        monkeypatch.setenv("CITYFIX_DATABASE_URL", url)
+        assert main(["--check", "--expected-project-ref", "local"]) == 0
+        capsys.readouterr()
+        assert main(["--plan", "--expected-project-ref", "local"]) == 0
+        plan = capsys.readouterr().out
+        assert "CREATE TABLE agent_plans" in plan and "CREATE TABLE profiles" not in plan
+        assert main(["--apply", "--expected-project-ref", "local"]) == 0
+        assert main(["--check", "--expected-project-ref", "local"]) == 0
+        assert AGENT_TABLES <= set(inspect(engine).get_table_names())
+    finally:
+        engine.dispose()
         with psycopg.connect(admin.render_as_string(hide_password=False), autocommit=True) as conn:
             conn.execute(sql.SQL("DROP DATABASE {} WITH (FORCE)").format(sql.Identifier(database_name)))

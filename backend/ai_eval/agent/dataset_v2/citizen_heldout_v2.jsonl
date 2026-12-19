@@ -1,0 +1,24 @@
+{"id": "R01", "text": "الماسورة اللي قدام العمارة مكسورة من امبارح", "category": "water_pipe_burst", "emergency": false, "timing": "من امبارح"}
+{"id": "R02", "text": "في سلك كهربا عريان متدلي جنب الحضانة", "category": "exposed_wire", "emergency": true, "timing": null}
+{"id": "R03", "text": "كابل مقطوع وبيطلع شرر في الشارع", "category": "exposed_wire", "emergency": true, "timing": null}
+{"id": "R04", "text": "غطا البلاعة مسروق بقاله تلات أيام", "category": "open_manhole", "emergency": false, "timing": "بقاله تلات أيام"}
+{"id": "R05", "text": "الزبالة مالية الناصية ومحدش بيشيلها من أسبوع", "category": "garbage", "emergency": false, "timing": "من أسبوع"}
+{"id": "R06", "text": "النور قاطع في الشارع كله بالليل والدنيا ضلمة", "category": "streetlight_out", "emergency": false, "timing": null}
+{"id": "R07", "text": "بلاط الرصيف مكسر ومامتي اتكعبلت فيه", "category": "broken_sidewalk", "emergency": false, "timing": null}
+{"id": "R08", "text": "المجاري طافحة قدام المدرسة من الصبح", "category": "sewage_overflow", "emergency": false, "timing": "من الصبح"}
+{"id": "R09", "text": "شجرة كبيرة وقعت على عربية", "category": "fallen_tree", "emergency": false, "timing": null}
+{"id": "R10", "text": "كلاب كتير بتجري ورا العيال", "category": "stray_dogs", "emergency": false, "timing": null}
+{"id": "R11", "text": "القهوة حاطة كراسيها في نص الشارع ومش عارفين نعدي", "category": "road_obstruction", "emergency": false, "timing": null}
+{"id": "R12", "text": "الأسفلت هابط وعامل حفرة قد كده", "category": "pothole", "emergency": false, "timing": null}
+{"id": "R13", "text": "شامين ريحة غاز جامدة في مدخل العمارة", "category": "other", "emergency": true, "timing": null}
+{"id": "R14", "text": "المياه بتنفجر من الأرض من ساعتين والشارع بقى بحر", "category": "water_pipe_burst", "emergency": false, "timing": "من ساعتين"}
+{"id": "R15", "text": "ولد وقع في البلاعة المفتوحة", "category": "open_manhole", "emergency": true, "timing": null}
+{"id": "R16", "text": "عمود النور مايل وهيقع", "category": "streetlight_out", "emergency": false, "timing": null}
+{"id": "R17", "text": "بياعين فارشين على الرصيف بقالهم شهر", "category": "road_obstruction", "emergency": false, "timing": "بقالهم شهر"}
+{"id": "R18", "text": "حد رامي ردم ومخلفات مباني جنب السور", "category": "garbage", "emergency": false, "timing": null}
+{"id": "R19", "text": "لمبة الشارع بتنور وتطفي من شهرين", "category": "streetlight_out", "emergency": false, "timing": "من شهرين"}
+{"id": "R20", "text": "واحد اتكهرب من العمود", "category": "exposed_wire", "emergency": true, "timing": null}
+{"id": "R21", "text": "مواسير المياه بتسرب في الجنينة من يومين", "category": "water_pipe_burst", "emergency": false, "timing": "من يومين"}
+{"id": "R22", "text": "فرع شجرة مكسور ومعلق فوق الرصيف", "category": "fallen_tree", "emergency": false, "timing": null}
+{"id": "R23", "text": "كلب عض بنت صغيرة ودمها نازل", "category": "stray_dogs", "emergency": true, "timing": null}
+{"id": "R24", "text": "مطب عالي من غير علامة بوظ العربيات", "category": "pothole", "emergency": false, "timing": null}

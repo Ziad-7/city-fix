@@ -1,0 +1,14 @@
+{
+  "datasetVersion": "citybrain-eval-v1",
+  "createdOn": "2026-12-15",
+  "runDateForRelativeDates": "2026-12-15",
+  "files": {
+    "planner_dev.jsonl": {"split": "development", "count": 3, "use": "parser development only; never reported"},
+    "planner_heldout.jsonl": {"split": "held-out", "count": 40, "use": "planner field accuracy and clarification precision/recall"},
+    "citizen_dialogues.jsonl": {"split": "held-out", "count": 20, "use": "FixFirst retained/invented facts and confirmation safety"},
+    "operational": {"split": "generated", "count": 20, "use": "seeded synthetic pickup scenarios built by run_comparison.py"}
+  },
+  "authorship": "Expected labels were written by Claude (AI) on 2026-12-15 and have NOT been reviewed by a native Egyptian-Arabic speaker. Treat every metric from these files as provisional until the team records a human review (reviewer count, date, changes) here.",
+  "humanReview": {"status": "not_done", "reviewers": 0},
+  "synthetic": true
+}

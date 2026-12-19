@@ -512,3 +512,86 @@ The app implements every endpoint above against the mock, and calls the real rou
 - **CO₂.** `co2AvoidedKg` is shown only when the backend sends it.
 - **Report a full bin.** The app calls `POST /bins/{id}/report-full` and then refreshes the report list, so the new garbage incident must be returned by `GET /incidents` and `GET /reports` for that citizen.
 - Request ids starting with `RCY-` open the pickup screen; keep that prefix.
+
+## CityBrain agents — implemented (2026-12-15)
+
+Status and limitations: [`agent-status.md`](agent-status.md). Three access boundaries:
+
+1. **Admin planning** (`/admin/agent/*`): admin role only, for every read, trace, approval, scenario and event action. Department staff and citizens get `403`.
+2. **Citizen assistant** (`/me/assistant/*`): citizen role only; every conversation is bound to its owner (another user's id is `404`).
+3. **Event processing**: `python -m scripts.agent_events` runs with the backend's own database access and no user identity (`actorId: "system:events"`). The admin endpoint `POST /admin/agent/events/scan` triggers the same scan.
+
+### Planning endpoints
+
+| Endpoint | Behaviour |
+| --- | --- |
+| `POST /admin/agent/runs` | Requires `Idempotency-Key`. Body `{ goal?, district?, serviceDate?, constraints: { vehicleCount?, capacityKg?, depot? }, confirmInterpreted?, capacityScope? }`. Returns a run (below). Same key + same body returns the stored run; same key + different body is `409`. |
+| `GET /admin/agent/runs/{runId}` | Stored run with persisted tasks, message count and the linked plan's current approval state. |
+| `GET /admin/agent/plans/{planId}` | Plan revision with approval state. |
+| `POST /admin/agent/plans/{planId}/replan` | Requires `Idempotency-Key`. Body `{ goal?, constraints?, confirmInterpreted? }`. New run, fresh snapshot, `revision + 1`; the parent draft becomes `superseded`. `409` if the plan is not the latest revision or is a simulation. |
+| `POST /admin/agent/plans/{planId}/approve` | Requires `Idempotency-Key`. Body `{ expectedRevision, selectedPolicy, artifactHash, snapshotFingerprint }`. `409` when stale, expired (15 min), superseded, rejected, a simulation, tampered, or when a served pickup is no longer requested and unassigned (`stalePickupIds`). Records acceptance only. |
+| `POST /admin/agent/plans/{planId}/reject` | Body `{ expectedRevision, comment? }` (comment ≤ 500 chars). |
+| `POST /admin/agent/plans/{planId}/explain` | Body `{ policy, pickupId? }` (defaults to the oldest deferred request). At most one provider call; cannot dispatch, replan or approve. Pickups outside the plan are `404` with no details. |
+| `POST /admin/agent/plans/{planId}/scenarios` | Body with exactly one of `{ vehicleCount }`, `{ capacityKg }`, `{ policy }`. Frozen snapshot, stored as a simulation, never approvable. At most 3 per plan (`429`). |
+| `GET /admin/agent/events?status=open` · `POST /admin/agent/events/scan` · `POST /admin/agent/events/{id}/dismiss` · `POST /admin/agent/events/{id}/request-plan` | Overdue work-order advisories. Actions recheck the source; a resolved condition is `409`. |
+| `POST /admin/agent/reports` | Body `{ period: 'day'\|'week'\|'month' }`. Returns and stores `{ period, periodLabelAr, from, to, scope: 'city_wide', syntheticReports, facts, attention, sections, source: 'model'\|'template', ... }`. Every figure comes from `facts`. |
+| `GET /admin/agent/reports` · `GET /admin/agent/reports/{id}` | Stored reports, `{ items }` or one report. |
+| `POST /admin/agent/ask` | Body `{ question (3..300) }`. Searches all passages, including staff-only ones. Response below. |
+| `GET /admin/agent/procedures?topic=` | Approved procedure excerpts; `{ results: [], empty: true }` when none applies. |
+
+Rate limits per user per minute (single process): runs/replans 10, explain 6, scenarios 6, citizen turns 12, reports 4, knowledge questions 10, update drafts 8 (`429`).
+
+### Run response
+
+```ts
+AgentRunResponse = {
+  runId: string, intent: 'collection_plan'|'repeated_complaints'|'budget_and_fleet'|'mixed_scope',
+  status: 'needs_input'|'ready'|'degraded'|'failed', source: 'model'|'mixed'|'fallback',
+  reasonCode: string|null, missingFields: string[], questions?: {field, questionAr, options}[],
+  interpreted?: Record<string, unknown>, conflicts?: {field, form, goal}[],
+  agents: {role, participated, required?, provenance}[],
+  tasks: {taskId, parentTaskId, role, status, contextVersion, dependsOn, provenance, failureCode, evidenceRefs, summaryAr}[],
+  plan: AgentPlan|null, findings?: object, trace: {at, role, event, ...}[], timing: {elapsedMs},
+  providerUsage: {modelCalls, toolCalls, solves, tasks, corrections, byRole, limits, provider, model, modelsUsed, promptVersion, solverCalls},
+}
+AgentPlan = {
+  planId, lineageId, revision, parentPlanId, district, serviceDate,
+  constraints: {vehicleCount, capacityKg, depot: {lat, lng}}, fleetSource: 'scenario_input',
+  snapshot: {takenAt, fingerprint, eligibleCount, excluded: {pickupId, reason}[], omittedCount, dateRule},
+  expiresAt, alternatives: PolicyAlternative[], selectedPolicy, recommendedPolicy, comparison,
+  policyVersion, summaryAr, summarySource: 'template', distanceModel: 'haversine',
+  approvalStatus: 'draft'|'approved'|'rejected'|'superseded', revisionComparison?, isSimulation: false,
+}
+PolicyAlternative = {
+  policy: 'oldest_first'|'smallest_first', labelAr, status: 'valid'|'invalid'|'unavailable'|'failed',
+  artifactHash, selection: 'heuristic_first_fit', routes: {vehicleIndex, pickupIds, loadKg, distanceMeters, stops}[],
+  served: string[], deferred: {pickupId, reason, ageDays, estimatedKg, priorDeferrals, historyNoteAr?}[],
+  oldestDeferredId, totals: {servedCount, eligibleCount, householdsServed, estimatedKg, deferredCount,
+  excludedCount, oldestDeferredAgeDays, distanceMeters, vehiclesUsed}, solverReused, solverDroppedCount,
+}
+```
+
+Service dates are interpreted in `Africa/Cairo`: requests created up to the end of that day are considered. There are no appointment windows. `estimatedKg` is the household's estimate, kept separate from measured weighings.
+
+`modelSuggested?: Record<field, { value, quote }>` appears on a run when only the model read a value from the goal. It is never used for planning unless the client sends it back as a form value.
+
+Each `deferred` entry also carries `lat` and `lng` for the route map. Coordinates are never sent to the model.
+
+### Staff endpoints (admin and department staff)
+
+| Endpoint | Behaviour |
+| --- | --- |
+| `GET /admin/citypulse?horizonHours=48` | Horizon 1..168. Forecast volume with backtest, late-risk list, hotspots, bins and `syntheticReports`. Department staff see their own scope. No language model is involved. |
+| `POST /admin/incidents/{id}/update-draft` | Body `{ note? (≤300) }`. Returns `{ incidentId, textAr, previewAr, source, model, fallbackReason, stateToken, recipients: { total, reporters, followers }, warnings, sent: false }`. Sends nothing. |
+| `POST /admin/incidents/{id}/updates` | Requires `Idempotency-Key`. Body `{ textAr (10..600), stateToken }`. One in-app notification per reporter or follower; returns `{ incidentId, sentTo, replayed }`. `409` when the status changed after drafting or nobody is subscribed; `422` for an unknown placeholder. |
+
+### Citizen assistant
+
+| Endpoint | Behaviour |
+| --- | --- |
+| `POST /me/assistant/turns` | Body `{ text (1..1000), conversationId?, draftVersion?, pin?: {lat, lng}, address? }`. Returns `{ conversationId, draftVersion, kind: 'question'|'draft', questionAr, draft: {textAr, categoryId, severitySuggested, severityConfirmed: false, location}, suggestedCategory, suggestedSeverity, missingFields, duplicateCandidates, emergency, facts, source, wordingSource: 'template'|'model', submitted: false }`. A stale `draftVersion` is `409`. |
+| `GET /me/assistant/conversations/{id}` · `DELETE /me/assistant/conversations/{id}` | Owner only; conversations expire after `CITYBRAIN_CONVERSATION_TTL_HOURS` (default 24). |
+
+`POST /me/assistant/ask` takes `{ question (3..300) }` and searches public passages only. Both ask endpoints return `{ question, answered, sentences, textAr, source: 'model'|'passage'|'none', retrieval: 'hybrid'|'keyword', emergencyAr, noteAr, collectionVersion, ... }` with the cited passages. `answered: false` means no source supports an answer.
+
+A turn never files a report. The client submits the confirmed draft through the existing `POST /reports` with its own `Idempotency-Key`.
