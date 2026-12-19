@@ -3,7 +3,7 @@
   "functions": {
     "app/main.py": {
       "maxDuration": 60,
-      "excludeFiles": "{tests/**,ai_tests/**,ai_eval/**,scripts/**,**/__pycache__/**,*.md,*.db}"
+      "excludeFiles": "{tests/**,ai_tests/**,ai_eval/**,scripts/**,**/__pycache__/**,README.md,*.db}"
     }
   }
 }
