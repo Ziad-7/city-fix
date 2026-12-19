@@ -55,6 +55,9 @@ python -m pytest -q
 | `VERSION` | `0.1.0` | Reported by `/health` |
 | `ALLOW_LOCAL_UPLOAD_STUB` | unset | Local `/uploads/sign` stub that discards files. Unset = allowed on SQLite only; `503` on Postgres without `SUPABASE_*`. `true` forces it (demo), `false` forbids it |
 | `GEMINI_API_KEY`, `GEMINI_PHOTO_ANALYSIS_ENABLED` | empty / `false` | Also gate `/ai/waste-classify` model results (needs `photoConsent: true` per request); otherwise the deterministic fallback answers |
+| `CITYBRAIN_AGENT_ENABLED`, `CITYBRAIN_AGENT_MODEL` | `false` / `GEMINI_MODEL` | Lets the CityBrain roles call Gemini (needs `GEMINI_API_KEY`). Off: every agent run is a labelled deterministic fallback. See [`docs/agent-status.md`](../docs/agent-status.md) |
+| `CITYBRAIN_AGENT_BACKUP_MODEL` | `gemini-3.1-flash-lite` | Tried once when the main model answers 429 or 5xx; empty disables it |
+| `CITYBRAIN_CONVERSATION_TTL_HOURS` | `24` | Citizen assistant conversation retention |
 
 ## Deploy on Vercel (with Supabase Postgres)
 
@@ -78,6 +81,15 @@ Limits on Vercel: no FFmpeg (voice-note validation and `/ai/transcribe` are unav
 | Admin | `admin@cityfix.demo` / `FixCity2026!` | `POST /auth/staff-login`; سارة محمود, sees everything, budget, demo reset |
 | Staff (roads) | `roads@cityfix.demo` / `FixCity2026!` | `م. هشام عادل`; only `صيانة الطرق` data. Also `sanitation@`, `lighting@`, `sewage@`, `water@`, `electricity@`, `parks@`, `utilities@`, `veterinary@cityfix.demo` (same password) |
 | Citizen | phone `01012345678`, OTP `123456` | `POST /auth/otp` (204) then `POST /auth/verify`; owns `FTC-1042` on `INC-501` and `SRV-2001` |
+
+## CityBrain scripts
+
+| Command | What it does |
+| --- | --- |
+| `python -m scripts.seed_agent_demo` | Demo pickups for the collection planner |
+| `python -m scripts.seed_demo_history` | Adds about ten weeks of labelled synthetic closed reports so CityPulse has history; `--remove` deletes them. Demo databases only |
+| `python -m scripts.build_knowledge_index` | Rebuilds the knowledge embeddings after `app/agent/knowledge/municipal.json` changes (needs the Gemini key) |
+| `python -m ai_eval.agent.run_language` | Egyptian Arabic evaluation; `--live` calls Gemini, `--heldout` uses the newer set |
 
 ## Authentication boundary
 

@@ -18,6 +18,16 @@ from app.config import normalize_database_url, settings
 BACKEND = Path(__file__).resolve().parents[1]
 BASELINE = json.loads((BACKEND / "alembic" / "baseline_schema.json").read_text())
 HEAD_SCHEMA = json.loads((BACKEND / "alembic" / "head_schema.json").read_text())
+AGENT_TABLES = {
+    "agent_runs",
+    "agent_tasks",
+    "agent_messages",
+    "agent_plans",
+    "agent_events",
+    "assistant_conversations",
+}
+DELIVERY_SCHEMA = {name: spec for name, spec in HEAD_SCHEMA.items() if name not in AGENT_TABLES}
+HEAD_REVISION = "0003_citybrain_agents"
 EXPECTED_ENUMS = json.loads((BACKEND / "alembic" / "baseline_enums.json").read_text())
 ADDITIVE_TABLES = set(HEAD_SCHEMA) - set(BASELINE)
 
@@ -187,8 +197,16 @@ def main(argv: list[str] | None = None) -> int:
             with engine.connect() as conn:
                 version = conn.exec_driver_sql("SELECT version_num FROM alembic_version").scalar_one_or_none()
             print(f"Alembic revision: {version or 'empty'}")
-            if version == "0002_delivery_foundation":
+            if version == HEAD_REVISION:
                 expected = HEAD_SCHEMA
+            elif version == "0002_delivery_foundation":
+                if tables & AGENT_TABLES:
+                    print(
+                        "Unversioned CityBrain tables exist at revision 0002; refusing an ambiguous upgrade",
+                        file=sys.stderr,
+                    )
+                    return 1
+                expected = DELIVERY_SCHEMA
             elif version == "0001_existing_schema":
                 if tables & ADDITIVE_TABLES:
                     print(
@@ -206,8 +224,8 @@ def main(argv: list[str] | None = None) -> int:
                 for issue in issues:
                     print(f"- {issue}", file=sys.stderr)
                 return 1
-            if version == "0002_delivery_foundation":
-                disabled = rls_disabled_tables(engine, set(HEAD_SCHEMA) | {"alembic_version"})
+            if version in {"0002_delivery_foundation", HEAD_REVISION}:
+                disabled = rls_disabled_tables(engine, set(expected) | {"alembic_version"})
                 if disabled:
                     print(f"RLS disabled on CityFix tables: {', '.join(disabled)}", file=sys.stderr)
                     return 1

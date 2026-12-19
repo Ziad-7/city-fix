@@ -1,0 +1,39 @@
+{
+  "version": "procedures-v1",
+  "note": "Small curated local collection. Each excerpt restates rules already implemented in this repository; it is not an official municipal policy source.",
+  "documents": [
+    {
+      "id": "PROC-CYCLE-001",
+      "version": 1,
+      "topics": ["collection_plan", "deferral"],
+      "districts": [],
+      "effectiveFrom": "2026-11-01",
+      "effectiveTo": null,
+      "titleAr": "ترتيب طلبات الجمع",
+      "excerptAr": "الطلبات المتاحة بس (مطلوبة ومش متعيّنة لجامع) هي اللي بتدخل الخطة. الترتيب الافتراضي الأقدم أولاً، والبديل الأصغر حمولة أولاً، ومفيش ترتيب بالاسم أو الدخل أو شعبية المنطقة.",
+      "source": "backend/app/agent/policies.py"
+    },
+    {
+      "id": "PROC-CYCLE-002",
+      "version": 1,
+      "topics": ["approval"],
+      "districts": [],
+      "effectiveFrom": "2026-11-01",
+      "effectiveTo": null,
+      "titleAr": "معنى اعتماد الخطة",
+      "excerptAr": "اعتماد الخطة بيسجل قبول الاقتراح بس. مفيش تعيين لجامع ولا تحريك عربيات ولا تغيير لحالة الطلبات ولا رسائل للسكان.",
+      "source": "docs/api-contract.md"
+    },
+    {
+      "id": "PROC-OPS-001",
+      "version": 1,
+      "topics": ["overdue"],
+      "districts": [],
+      "effectiveFrom": "2026-11-01",
+      "effectiveTo": null,
+      "titleAr": "البلاغات المتأخرة",
+      "excerptAr": "البلاغ متأخر لو لسه مفتوح وعدّى تاريخ الاستحقاق (تاريخ الإنشاء + أيام الهدف للفئة). التنبيه استشاري للموظفين ومفيش تغيير تلقائي.",
+      "source": "backend/app/logic/overdue.py"
+    }
+  ]
+}

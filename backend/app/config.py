@@ -67,6 +67,13 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_photo_analysis_enabled: bool = False
 
+    # CityBrain agents. Disabled: every run is a labelled deterministic fallback. Blank model = gemini_model.
+    citybrain_agent_enabled: bool = False
+    citybrain_agent_model: str = ""
+    # One extra try when the main model is rate limited or down (quotas are per model). Blank disables it.
+    citybrain_agent_backup_model: str = "gemini-3.1-flash-lite"
+    citybrain_conversation_ttl_hours: float = 24
+
     # Supabase private Storage; the service-role key must never reach a client.
     supabase_url: str = ""
     supabase_service_role_key: str = ""

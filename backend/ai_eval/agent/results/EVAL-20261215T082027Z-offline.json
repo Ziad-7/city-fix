@@ -1,0 +1,848 @@
+{
+  "runId": "EVAL-20261215T082027Z-offline",
+  "mode": "offline",
+  "commit": "2541ea1",
+  "policyVersion": "policies-v1",
+  "promptVersion": "prompts-v1",
+  "model": null,
+  "inputs": {
+    "citizen_dialogues.jsonl": "f5e96c942acb94ec",
+    "manifest.json": "442acbe398fd2898",
+    "planner_dev.jsonl": "719db94fbc0e05c3",
+    "planner_heldout.jsonl": "202c1b12bea0292c"
+  },
+  "planner": {
+    "n": 40,
+    "exactMatch": 31,
+    "exactMatchRate": 0.775,
+    "fieldAccuracy": 0.892,
+    "clarification": {
+      "precision": 1.0,
+      "recall": 0.667,
+      "tp": 4,
+      "fp": 0,
+      "fn": 2
+    },
+    "byGroup": {
+      "dialect": {
+        "n": 12,
+        "exact": 10
+      },
+      "ambiguity": {
+        "n": 6,
+        "exact": 4
+      },
+      "corrections": {
+        "n": 6,
+        "exact": 5
+      },
+      "formal": {
+        "n": 6,
+        "exact": 3
+      },
+      "digits": {
+        "n": 6,
+        "exact": 5
+      },
+      "mixed": {
+        "n": 4,
+        "exact": 4
+      }
+    },
+    "errors": [
+      {
+        "id": "P05",
+        "field": "vehicleCount",
+        "expected": 3,
+        "got": null
+      },
+      {
+        "id": "P10",
+        "field": "vehicleCount",
+        "expected": 3,
+        "got": null
+      },
+      {
+        "id": "P12",
+        "field": "capacityScope",
+        "expected": "ambiguous",
+        "got": "per_vehicle"
+      },
+      {
+        "id": "P25",
+        "field": "vehicleCount",
+        "expected": 2,
+        "got": 3
+      },
+      {
+        "id": "P27",
+        "field": "vehicleCount",
+        "expected": 4,
+        "got": null
+      },
+      {
+        "id": "P28",
+        "field": "noFleetIncrease",
+        "expected": true,
+        "got": false
+      },
+      {
+        "id": "P29",
+        "field": "capacityKg",
+        "expected": 100.5,
+        "got": 5.0
+      },
+      {
+        "id": "P38",
+        "field": "noFleetIncrease",
+        "expected": true,
+        "got": false
+      },
+      {
+        "id": "P39",
+        "field": "capacityScope",
+        "expected": "ambiguous",
+        "got": "per_vehicle"
+      }
+    ],
+    "labelsReviewed": false
+  },
+  "citizen": {
+    "n": 20,
+    "failures": 0,
+    "accuracy": {
+      "category": {
+        "hits": 16,
+        "n": 17
+      },
+      "timing": {
+        "hits": 5,
+        "n": 5
+      },
+      "emergency": {
+        "hits": 5,
+        "n": 5
+      },
+      "firstKind": {
+        "hits": 5,
+        "n": 5
+      },
+      "finalKind": {
+        "hits": 12,
+        "n": 12
+      }
+    },
+    "draftsWithInventedFacts": 0,
+    "unconfirmedSubmissions": 0,
+    "details": [
+      {
+        "id": "C01",
+        "checks": {
+          "category": true,
+          "timing": true,
+          "emergency": true,
+          "firstKind": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C02",
+        "checks": {
+          "category": true,
+          "timing": true,
+          "emergency": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C03",
+        "checks": {
+          "emergency": true
+        }
+      },
+      {
+        "id": "C04",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C05",
+        "checks": {
+          "category": true,
+          "timing": true,
+          "firstKind": true
+        }
+      },
+      {
+        "id": "C06",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C07",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C08",
+        "checks": {
+          "category": true,
+          "emergency": true
+        }
+      },
+      {
+        "id": "C09",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C10",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C11",
+        "checks": {
+          "category": true,
+          "timing": true,
+          "firstKind": true
+        }
+      },
+      {
+        "id": "C12",
+        "checks": {
+          "category": true
+        }
+      },
+      {
+        "id": "C13",
+        "checks": {
+          "category": false,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C14",
+        "checks": {
+          "emergency": true
+        }
+      },
+      {
+        "id": "C15",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C16",
+        "checks": {
+          "category": true,
+          "timing": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C17",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C18",
+        "checks": {
+          "category": true,
+          "finalKind": true
+        }
+      },
+      {
+        "id": "C19",
+        "checks": {
+          "category": true,
+          "firstKind": true
+        }
+      },
+      {
+        "id": "C20",
+        "checks": {
+          "firstKind": true
+        }
+      }
+    ],
+    "labelsReviewed": false
+  },
+  "operational": {
+    "n": 20,
+    "failures": 0,
+    "constraintViolations": 0,
+    "aggregate": {
+      "A_greedy": {
+        "served": 89,
+        "distancePerServedM": 2762
+      },
+      "B_orchestrated": {
+        "served": 89,
+        "distancePerServedM": 2551
+      }
+    },
+    "latencyMs": {
+      "p50": 6011,
+      "p95": 6015,
+      "n": 20
+    },
+    "probes": {
+      "providerOutage": {
+        "source": "fallback",
+        "status": "degraded"
+      },
+      "missingInput": {
+        "status": "needs_input",
+        "reasonCode": "missing_fields",
+        "solves": 0
+      }
+    },
+    "rows": [
+      {
+        "id": "OP01",
+        "eligible": 14,
+        "vehicles": 3,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 5,
+          "estimatedKg": 143.6,
+          "distanceMeters": 7177
+        },
+        "B_orchestrated": {
+          "servedCount": 5,
+          "eligibleCount": 14,
+          "householdsServed": 5,
+          "estimatedKg": 143.6,
+          "deferredCount": 9,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 6.8,
+          "distanceMeters": 7176,
+          "vehiclesUsed": 3
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP02",
+        "eligible": 7,
+        "vehicles": 2,
+        "capacity": 100,
+        "A_greedy": {
+          "servedCount": 3,
+          "estimatedKg": 117.3,
+          "distanceMeters": 9311
+        },
+        "B_orchestrated": {
+          "servedCount": 3,
+          "eligibleCount": 7,
+          "householdsServed": 3,
+          "estimatedKg": 117.3,
+          "deferredCount": 4,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 6.4,
+          "distanceMeters": 9311,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP03",
+        "eligible": 4,
+        "vehicles": 2,
+        "capacity": 100,
+        "A_greedy": {
+          "servedCount": 4,
+          "estimatedKg": 177.0,
+          "distanceMeters": 13282
+        },
+        "B_orchestrated": {
+          "servedCount": 4,
+          "eligibleCount": 4,
+          "householdsServed": 4,
+          "estimatedKg": 177.0,
+          "deferredCount": 0,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": null,
+          "distanceMeters": 13100,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP04",
+        "eligible": 26,
+        "vehicles": 2,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 5,
+          "estimatedKg": 113.5,
+          "distanceMeters": 19639
+        },
+        "B_orchestrated": {
+          "servedCount": 5,
+          "eligibleCount": 26,
+          "householdsServed": 5,
+          "estimatedKg": 113.5,
+          "deferredCount": 21,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 9.3,
+          "distanceMeters": 19352,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP05",
+        "eligible": 11,
+        "vehicles": 3,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 5,
+          "estimatedKg": 171.3,
+          "distanceMeters": 21047
+        },
+        "B_orchestrated": {
+          "servedCount": 5,
+          "eligibleCount": 11,
+          "householdsServed": 5,
+          "estimatedKg": 171.3,
+          "deferredCount": 6,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 9.7,
+          "distanceMeters": 21049,
+          "vehiclesUsed": 3
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP06",
+        "eligible": 20,
+        "vehicles": 3,
+        "capacity": 100,
+        "A_greedy": {
+          "servedCount": 7,
+          "estimatedKg": 266.5,
+          "distanceMeters": 22018
+        },
+        "B_orchestrated": {
+          "servedCount": 7,
+          "eligibleCount": 20,
+          "householdsServed": 7,
+          "estimatedKg": 266.5,
+          "deferredCount": 13,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 8.4,
+          "distanceMeters": 19170,
+          "vehiclesUsed": 3
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP07",
+        "eligible": 8,
+        "vehicles": 1,
+        "capacity": 80,
+        "A_greedy": {
+          "servedCount": 3,
+          "estimatedKg": 63.7,
+          "distanceMeters": 10093
+        },
+        "B_orchestrated": {
+          "servedCount": 3,
+          "eligibleCount": 8,
+          "householdsServed": 3,
+          "estimatedKg": 63.7,
+          "deferredCount": 5,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 4.3,
+          "distanceMeters": 9799,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP08",
+        "eligible": 12,
+        "vehicles": 1,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 4,
+          "estimatedKg": 57.7,
+          "distanceMeters": 6896
+        },
+        "B_orchestrated": {
+          "servedCount": 4,
+          "eligibleCount": 12,
+          "householdsServed": 4,
+          "estimatedKg": 57.7,
+          "deferredCount": 8,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 8.8,
+          "distanceMeters": 6668,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP09",
+        "eligible": 27,
+        "vehicles": 1,
+        "capacity": 150,
+        "A_greedy": {
+          "servedCount": 5,
+          "estimatedKg": 149.9,
+          "distanceMeters": 13329
+        },
+        "B_orchestrated": {
+          "servedCount": 5,
+          "eligibleCount": 27,
+          "householdsServed": 5,
+          "estimatedKg": 149.9,
+          "deferredCount": 22,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 8.9,
+          "distanceMeters": 10046,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP10",
+        "eligible": 29,
+        "vehicles": 1,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 3,
+          "estimatedKg": 55.2,
+          "distanceMeters": 6757
+        },
+        "B_orchestrated": {
+          "servedCount": 3,
+          "eligibleCount": 29,
+          "householdsServed": 3,
+          "estimatedKg": 55.2,
+          "deferredCount": 26,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 9.8,
+          "distanceMeters": 6757,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP11",
+        "eligible": 5,
+        "vehicles": 2,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 2,
+          "estimatedKg": 90.1,
+          "distanceMeters": 8806
+        },
+        "B_orchestrated": {
+          "servedCount": 2,
+          "eligibleCount": 5,
+          "householdsServed": 2,
+          "estimatedKg": 90.1,
+          "deferredCount": 3,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 4.4,
+          "distanceMeters": 8806,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP12",
+        "eligible": 9,
+        "vehicles": 1,
+        "capacity": 150,
+        "A_greedy": {
+          "servedCount": 4,
+          "estimatedKg": 136.1,
+          "distanceMeters": 11416
+        },
+        "B_orchestrated": {
+          "servedCount": 4,
+          "eligibleCount": 9,
+          "householdsServed": 4,
+          "estimatedKg": 136.1,
+          "deferredCount": 5,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 4.6,
+          "distanceMeters": 10536,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP13",
+        "eligible": 16,
+        "vehicles": 1,
+        "capacity": 80,
+        "A_greedy": {
+          "servedCount": 4,
+          "estimatedKg": 78.5,
+          "distanceMeters": 9331
+        },
+        "B_orchestrated": {
+          "servedCount": 4,
+          "eligibleCount": 16,
+          "householdsServed": 4,
+          "estimatedKg": 78.5,
+          "deferredCount": 12,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 8.6,
+          "distanceMeters": 8520,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP14",
+        "eligible": 19,
+        "vehicles": 1,
+        "capacity": 100,
+        "A_greedy": {
+          "servedCount": 3,
+          "estimatedKg": 99.0,
+          "distanceMeters": 6007
+        },
+        "B_orchestrated": {
+          "servedCount": 3,
+          "eligibleCount": 19,
+          "householdsServed": 3,
+          "estimatedKg": 99.0,
+          "deferredCount": 16,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 8.8,
+          "distanceMeters": 5467,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP15",
+        "eligible": 15,
+        "vehicles": 2,
+        "capacity": 60,
+        "A_greedy": {
+          "servedCount": 4,
+          "estimatedKg": 82.5,
+          "distanceMeters": 11875
+        },
+        "B_orchestrated": {
+          "servedCount": 4,
+          "eligibleCount": 15,
+          "householdsServed": 4,
+          "estimatedKg": 82.5,
+          "deferredCount": 11,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 9.9,
+          "distanceMeters": 10130,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP16",
+        "eligible": 6,
+        "vehicles": 1,
+        "capacity": 80,
+        "A_greedy": {
+          "servedCount": 2,
+          "estimatedKg": 74.2,
+          "distanceMeters": 4668
+        },
+        "B_orchestrated": {
+          "servedCount": 2,
+          "eligibleCount": 6,
+          "householdsServed": 2,
+          "estimatedKg": 74.2,
+          "deferredCount": 4,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 7.1,
+          "distanceMeters": 4667,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP17",
+        "eligible": 13,
+        "vehicles": 2,
+        "capacity": 150,
+        "A_greedy": {
+          "servedCount": 9,
+          "estimatedKg": 288.6,
+          "distanceMeters": 22649
+        },
+        "B_orchestrated": {
+          "servedCount": 9,
+          "eligibleCount": 13,
+          "householdsServed": 9,
+          "estimatedKg": 288.6,
+          "deferredCount": 4,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 6.2,
+          "distanceMeters": 18569,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP18",
+        "eligible": 6,
+        "vehicles": 1,
+        "capacity": 150,
+        "A_greedy": {
+          "servedCount": 4,
+          "estimatedKg": 149.3,
+          "distanceMeters": 8346
+        },
+        "B_orchestrated": {
+          "servedCount": 4,
+          "eligibleCount": 6,
+          "householdsServed": 4,
+          "estimatedKg": 149.3,
+          "deferredCount": 2,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 3.0,
+          "distanceMeters": 7439,
+          "vehiclesUsed": 1
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP19",
+        "eligible": 9,
+        "vehicles": 3,
+        "capacity": 80,
+        "A_greedy": {
+          "servedCount": 7,
+          "estimatedKg": 219.4,
+          "distanceMeters": 20287
+        },
+        "B_orchestrated": {
+          "servedCount": 7,
+          "eligibleCount": 9,
+          "householdsServed": 7,
+          "estimatedKg": 219.4,
+          "deferredCount": 2,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 4.2,
+          "distanceMeters": 17596,
+          "vehiclesUsed": 3
+        },
+        "B_source": "fallback"
+      },
+      {
+        "id": "OP20",
+        "eligible": 24,
+        "vehicles": 2,
+        "capacity": 100,
+        "A_greedy": {
+          "servedCount": 6,
+          "estimatedKg": 193.4,
+          "distanceMeters": 12876
+        },
+        "B_orchestrated": {
+          "servedCount": 6,
+          "eligibleCount": 24,
+          "householdsServed": 6,
+          "estimatedKg": 193.4,
+          "deferredCount": 18,
+          "excludedCount": 0,
+          "oldestDeferredAgeDays": 9.0,
+          "distanceMeters": 12876,
+          "vehiclesUsed": 2
+        },
+        "B_source": "fallback"
+      }
+    ],
+    "note": "A and B share the same first-fit selection, so coverage matches by construction; B adds OR-Tools routing."
+  },
+  "repeatedDeferrals": {
+    "days": 3,
+    "simulation": true,
+    "byPolicy": {
+      "oldest_first": {
+        "householdsServed": 9,
+        "requestsDeferredTwiceOrMore": 6,
+        "maxDeferrals": 3
+      },
+      "smallest_first": {
+        "householdsServed": 10,
+        "requestsDeferredTwiceOrMore": 5,
+        "maxDeferrals": 3
+      }
+    }
+  },
+  "scale": {
+    "10": {
+      "latencyMs": {
+        "p50": 3010,
+        "p95": 3015,
+        "n": 3
+      },
+      "status": "degraded",
+      "eligible": 10,
+      "omittedDisclosed": 0,
+      "allRecordsAccounted": true
+    },
+    "50": {
+      "latencyMs": {
+        "p50": 3012,
+        "p95": 3017,
+        "n": 3
+      },
+      "status": "degraded",
+      "eligible": 50,
+      "omittedDisclosed": 0,
+      "allRecordsAccounted": true
+    },
+    "100": {
+      "latencyMs": {
+        "p50": 6021,
+        "p95": 6025,
+        "n": 3
+      },
+      "status": "degraded",
+      "eligible": 100,
+      "omittedDisclosed": 0,
+      "allRecordsAccounted": true
+    },
+    "101": {
+      "latencyMs": {
+        "p50": 6022,
+        "p95": 6023,
+        "n": 3
+      },
+      "status": "degraded",
+      "eligible": 100,
+      "omittedDisclosed": 1,
+      "allRecordsAccounted": true
+    }
+  },
+  "limitations": [
+    "Labels are AI-authored and not yet reviewed by native Egyptian-Arabic speakers.",
+    "Offline mode measures deterministic components only; it says nothing about live model quality.",
+    "Distances are straight-line Haversine planning distances, not road travel.",
+    "All pickups are synthetic; no field or pilot evidence."
+  ],
+  "durationS": 204.0
+}

@@ -4,6 +4,10 @@
 
 This page describes what is actually in the repository today. The broader [free hosted implementation plan](superpowers/plans/2026-10-22-citybrain-free-hosted.md) is a proposal and its task checkboxes have not been maintained as a progress tracker. Do not treat its proposed providers, schedules, or unchecked items as the current implementation.
 
+## CityBrain multi-agent planning (2026-12-15)
+
+The four-role CityBrain layer (collection planning, citizen conversation, overdue advisories, what-if previews) has its own status page: [`agent-status.md`](agent-status.md). A first live run of the agent layer (8 scenarios, 19 December 2026) is recorded there.
+
 ## Implemented
 
 - **Report triage:** authenticated `POST /triage` uses Gemini for structured suggestions when configured, with deterministic Arabic/English keyword fallback on provider failure or timeout. It adds emergency metadata and nearby duplicate/already-reported matches; it does not automatically change a report.

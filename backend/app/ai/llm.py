@@ -1,10 +1,10 @@
 import json
-import os
 from typing import Any
 
 import httpx
 
 from app.ai.schemas import CategoryId, ModelSuggestion, ProviderError
+from app.config import settings
 
 
 class GeminiClient:
@@ -24,10 +24,10 @@ class GeminiClient:
 
     @classmethod
     def from_env(cls) -> "GeminiClient | None":
-        key = os.getenv("GEMINI_API_KEY", "").strip()
+        key = settings.gemini_api_key.strip()
         if not key:
             return None
-        return cls(api_key=key, model=os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
+        return cls(api_key=key, model=settings.gemini_model)
 
     async def suggest(
         self,

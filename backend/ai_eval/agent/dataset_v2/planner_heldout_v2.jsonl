@@ -1,0 +1,32 @@
+{"id": "Q01", "group": "dialect", "text": "معايا تلات عربيات وكل عربية بتاخد ٧٠ كيلو", "expected": {"vehicleCount": 3, "capacityKg": 70, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q02", "group": "dialect", "text": "عندي خمس عربيات للجمع بكرة", "expected": {"vehicleCount": 5, "serviceDate": "2026-12-16"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q03", "group": "formal", "text": "نحتاج إلى جدولة الجمع بعد غد بواسطة أربع مركبات", "expected": {"vehicleCount": 4, "serviceDate": "2026-12-17"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q04", "group": "formal", "text": "السعة القصوى لكل شاحنة ٢٥٠ كيلوجرام وعدد الشاحنات ٢", "expected": {"vehicleCount": 2, "capacityKg": 250, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q05", "group": "corrections", "text": "لا استنى، مش عربيتين، هما تلاتة", "expected": {"vehicleCount": 3}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q06", "group": "corrections", "text": "غلطت، الحمولة ٩٠ كيلو مش ١٢٠ للعربية", "expected": {"capacityKg": 90, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q07", "group": "corrections", "text": "فيه عربية باظت منهم", "expected": {"fleetChange": "breakdown"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q08", "group": "corrections", "text": "العربية اتصلحت ورجعت الشغل", "expected": {"fleetChange": "addition"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q09", "group": "ambiguity", "text": "تلات عربيات يشيلوا ٢٤٠ كيلو", "expected": {"vehicleCount": 3, "capacityKg": 240, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "Q10", "group": "ambiguity", "text": "المركبات سعتها ١٨٠ كجم", "expected": {"capacityKg": 180, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "Q11", "group": "ambiguity", "text": "عندنا عربيتين وحمولة ١٥٠", "expected": {"vehicleCount": 2, "capacityKg": 150, "capacityScope": "ambiguous"}, "clarify": true, "intent": "collection_plan"}
+{"id": "Q12", "group": "digits", "text": "٢ عربية × ٨٠٫٥ كجم للعربية", "expected": {"vehicleCount": 2, "capacityKg": 80.5, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q13", "group": "digits", "text": "٦ سيارات بإجمالي ١٬٢٠٠ كيلو", "expected": {"vehicleCount": 6, "capacityKg": 1200, "capacityScope": "total"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q14", "group": "digits", "text": "الجمع يوم 2026-12-22 بثلاث عربيات", "expected": {"vehicleCount": 3, "serviceDate": "2026-12-22"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q15", "group": "dialect", "text": "بلاش نزود عربيات المرة دي", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q16", "group": "formal", "text": "مع الإبقاء على عدد السيارات الحالي دون زيادة", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q17", "group": "dialect", "text": "مش هينفع نزود العربيات", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q18", "group": "dialect", "text": "عربية واحدة بس وبتشيل نص طن", "expected": {"vehicleCount": 1, "capacityKg": 500, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q19", "group": "dialect", "text": "عربيتين كل واحدة طن", "expected": {"vehicleCount": 2, "capacityKg": 1000, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q20", "group": "dialect", "text": "لمّوا طلبات الكرتون في المعادي النهاردة بعربية", "expected": {"vehicleCount": 1, "serviceDate": "2026-12-15", "districtAlias": "المعادي"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q21", "group": "mixed", "text": "معانا خمسين ألف جنيه نصلح بيهم إيه؟", "expected": {"budgetEgp": 50000}, "clarify": false, "intent": "budget_and_fleet"}
+{"id": "Q22", "group": "mixed", "text": "ميزانية الإصلاح ٧٥٠٠ جنيه", "expected": {"budgetEgp": 7500}, "clarify": false, "intent": "budget_and_fleet"}
+{"id": "Q23", "group": "mixed", "text": "الناس بتشتكي كل شوية من نفس المكان", "expected": {}, "clarify": false, "intent": "repeated_complaints"}
+{"id": "Q24", "group": "mixed", "text": "إيه الأماكن اللي البلاغات بتتكرر فيها؟", "expected": {}, "clarify": false, "intent": "repeated_complaints"}
+{"id": "Q25", "group": "mixed", "text": "فيه بلاعة طافحة وعندنا ٣ عربيات للتدوير", "expected": {"vehicleCount": 3}, "clarify": true, "intent": "mixed_scope"}
+{"id": "Q26", "group": "corrections", "text": "كنا قايلين أربع عربيات، خليهم تلاتة", "expected": {"vehicleCount": 3}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q27", "group": "dialect", "text": "التروسيكل بيشيل ٦٠ كيلو ومعانا ٤ تروسيكلات", "expected": {"vehicleCount": 4, "capacityKg": 60}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q28", "group": "formal", "text": "خطة ليوم الغد بمركبة واحدة حمولتها ٣٠٠ كجم", "expected": {"vehicleCount": 1, "capacityKg": 300, "capacityScope": "per_vehicle", "serviceDate": "2026-12-16"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q29", "group": "dialect", "text": "عايز أعرف الخطة من غير تغيير في عدد العربيات", "expected": {"noFleetIncrease": true}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q30", "group": "dialect", "text": "سبع عربيات، العربية ب ٤٠ كيلو", "expected": {"vehicleCount": 7, "capacityKg": 40, "capacityScope": "per_vehicle"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q31", "group": "formal", "text": "تعطلت إحدى السيارات هذا الصباح", "expected": {"fleetChange": "breakdown"}, "clarify": false, "intent": "collection_plan"}
+{"id": "Q32", "group": "dialect", "text": "ضيفوا عربية كمان", "expected": {"fleetChange": "addition"}, "clarify": false, "intent": "collection_plan"}

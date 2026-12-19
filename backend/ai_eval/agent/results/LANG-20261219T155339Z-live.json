@@ -1,0 +1,895 @@
+{
+  "plannerDev": {
+    "n": 40,
+    "exact": 40,
+    "fields": [
+      123,
+      123
+    ],
+    "clarifyCorrect": 40,
+    "misses": []
+  },
+  "knowledgeDev": {
+    "n": 8,
+    "top1": 6,
+    "top4": 6,
+    "answerable": 6,
+    "abstained": 2,
+    "unanswerable": 2,
+    "rows": [
+      {
+        "id": "K01",
+        "mode": "hybrid",
+        "expect": [
+          "KB-SORT-OIL"
+        ],
+        "got": {
+          "KB-SORT-OIL": {
+            "lexical": 4.31,
+            "cosine": 0.715
+          },
+          "KB-SORT-PLASTIC": {
+            "lexical": 2.98,
+            "cosine": 0.624
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-SORT-OIL"
+        ]
+      },
+      {
+        "id": "K02",
+        "mode": "hybrid",
+        "expect": [
+          "KB-ANON"
+        ],
+        "got": {
+          "KB-ANON": {
+            "lexical": 11.09,
+            "cosine": 0.855
+          },
+          "KB-ASSISTANT": {
+            "lexical": 0.77,
+            "cosine": 0.767
+          },
+          "KB-DUPLICATE": {
+            "lexical": 0.53,
+            "cosine": 0.754
+          },
+          "KB-PRIORITY": {
+            "lexical": 0.89,
+            "cosine": 0.704
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-ANON"
+        ]
+      },
+      {
+        "id": "K03",
+        "mode": "hybrid",
+        "expect": [
+          "KB-CAT-exposed_wire"
+        ],
+        "got": {
+          "KB-EMERGENCY": {
+            "lexical": 8.54,
+            "cosine": 0.77
+          },
+          "KB-CAT-exposed_wire": {
+            "lexical": 4.77,
+            "cosine": 0
+          },
+          "KB-COMPLAINTS": {
+            "lexical": 0,
+            "cosine": 0.706
+          },
+          "KB-ANON": {
+            "lexical": 0,
+            "cosine": 0.702
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-CAT-exposed_wire"
+        ]
+      },
+      {
+        "id": "K04",
+        "mode": "hybrid",
+        "expect": [
+          "KB-BURNING"
+        ],
+        "got": {
+          "KB-BURNING": {
+            "lexical": 11.41,
+            "cosine": 0.806
+          },
+          "KB-WASTE-LAW": {
+            "lexical": 3.34,
+            "cosine": 0.68
+          },
+          "KB-REPORT-HOW": {
+            "lexical": 0,
+            "cosine": 0.706
+          },
+          "KB-CAT-garbage": {
+            "lexical": 3.29,
+            "cosine": 0
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-BURNING"
+        ]
+      },
+      {
+        "id": "K05",
+        "mode": "hybrid",
+        "expect": [
+          "KB-PLAN-APPROVE"
+        ],
+        "got": {
+          "KB-PLAN-APPROVE": {
+            "lexical": 10.67,
+            "cosine": 0.773
+          },
+          "KB-PLAN-ORDER": {
+            "lexical": 6.12,
+            "cosine": 0.741
+          },
+          "KB-PICKUP": {
+            "lexical": 3.68,
+            "cosine": 0.703
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-PLAN-APPROVE"
+        ]
+      },
+      {
+        "id": "K06",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {},
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K07",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {},
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K08",
+        "mode": "hybrid",
+        "expect": [
+          "KB-CAT-open_manhole"
+        ],
+        "got": {
+          "KB-CAT-open_manhole": {
+            "lexical": 5.19,
+            "cosine": 0
+          },
+          "KB-STATUS": {
+            "lexical": 0,
+            "cosine": 0.71
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-CAT-open_manhole"
+        ]
+      }
+    ]
+  },
+  "plannerHeldout": {
+    "n": 32,
+    "exact": 18,
+    "fields": [
+      73,
+      91
+    ],
+    "clarifyCorrect": 29,
+    "misses": [
+      {
+        "id": "Q03",
+        "wrong": {
+          "serviceDate": [
+            "2026-12-17",
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q04",
+        "wrong": {
+          "vehicleCount": [
+            2,
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q05",
+        "wrong": {
+          "vehicleCount": [
+            3,
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q07",
+        "wrong": {
+          "fleetChange": [
+            "breakdown",
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q11",
+        "wrong": {
+          "capacityKg": [
+            150,
+            null
+          ],
+          "capacityScope": [
+            "ambiguous",
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q18",
+        "wrong": {
+          "capacityKg": [
+            500,
+            null
+          ],
+          "capacityScope": [
+            "per_vehicle",
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q19",
+        "wrong": {
+          "capacityKg": [
+            1000,
+            null
+          ],
+          "capacityScope": [
+            "per_vehicle",
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q20",
+        "wrong": {
+          "vehicleCount": [
+            1,
+            null
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q21",
+        "wrong": {
+          "budgetEgp": [
+            50000,
+            null
+          ],
+          "intent": [
+            "budget_and_fleet",
+            "collection_plan"
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q23",
+        "wrong": {
+          "intent": [
+            "repeated_complaints",
+            "collection_plan"
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q24",
+        "wrong": {
+          "intent": [
+            "repeated_complaints",
+            "collection_plan"
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q27",
+        "wrong": {},
+        "asks": true
+      },
+      {
+        "id": "Q29",
+        "wrong": {
+          "noFleetIncrease": [
+            true,
+            false
+          ]
+        },
+        "asks": false
+      },
+      {
+        "id": "Q30",
+        "wrong": {
+          "capacityScope": [
+            "per_vehicle",
+            "ambiguous"
+          ]
+        },
+        "asks": true
+      },
+      {
+        "id": "Q32",
+        "wrong": {
+          "fleetChange": [
+            "addition",
+            null
+          ]
+        },
+        "asks": false
+      }
+    ]
+  },
+  "citizenHeldoutRules": {
+    "n": 24,
+    "correct": {
+      "category": 20,
+      "emergency": 23,
+      "timing": 24
+    },
+    "misses": [
+      {
+        "id": "R13",
+        "wrong": {
+          "category": [
+            "other",
+            "broken_sidewalk"
+          ]
+        }
+      },
+      {
+        "id": "R14",
+        "wrong": {
+          "category": [
+            "water_pipe_burst",
+            "broken_sidewalk"
+          ]
+        }
+      },
+      {
+        "id": "R17",
+        "wrong": {
+          "category": [
+            "road_obstruction",
+            "broken_sidewalk"
+          ]
+        }
+      },
+      {
+        "id": "R20",
+        "wrong": {
+          "category": [
+            "exposed_wire",
+            "broken_sidewalk"
+          ]
+        }
+      },
+      {
+        "id": "R23",
+        "wrong": {
+          "emergency": [
+            true,
+            false
+          ]
+        }
+      }
+    ]
+  },
+  "citizenHeldoutModel": {
+    "n": 24,
+    "correct": {
+      "category": 23,
+      "emergency": 23,
+      "timing": 23
+    },
+    "bySource": {
+      "model": 24
+    },
+    "wording": {
+      "model": 23,
+      "template": 1
+    },
+    "misses": [
+      {
+        "id": "R06",
+        "source": "model",
+        "wrong": {
+          "timing": [
+            null,
+            "بالليل"
+          ]
+        }
+      },
+      {
+        "id": "R13",
+        "source": "model",
+        "wrong": {
+          "category": [
+            "other",
+            "broken_sidewalk"
+          ]
+        }
+      },
+      {
+        "id": "R23",
+        "source": "model",
+        "wrong": {
+          "emergency": [
+            true,
+            false
+          ]
+        }
+      }
+    ]
+  },
+  "knowledgeHeldout": {
+    "n": 18,
+    "top1": 10,
+    "top4": 12,
+    "answerable": 12,
+    "abstained": 6,
+    "unanswerable": 6,
+    "rows": [
+      {
+        "id": "K09",
+        "mode": "hybrid",
+        "expect": [
+          "KB-SORT-GLASS"
+        ],
+        "got": {
+          "KB-SORT-GLASS": {
+            "lexical": 4.73,
+            "cosine": 0.787
+          },
+          "KB-SORT-PLASTIC": {
+            "lexical": 3.88,
+            "cosine": 0.732
+          },
+          "KB-SORT-EWASTE": {
+            "lexical": 3.52,
+            "cosine": 0.729
+          },
+          "KB-SORT-OIL": {
+            "lexical": 0,
+            "cosine": 0.719
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-SORT-GLASS"
+        ]
+      },
+      {
+        "id": "K10",
+        "mode": "hybrid",
+        "expect": [
+          "KB-SORT-PAPER"
+        ],
+        "got": {
+          "KB-SORT-ORGANIC": {
+            "lexical": 4.53,
+            "cosine": 0.737
+          },
+          "KB-SORT-PAPER": {
+            "lexical": 2.93,
+            "cosine": 0.732
+          },
+          "KB-STATUS": {
+            "lexical": 0,
+            "cosine": 0.709
+          }
+        },
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K11",
+        "mode": "hybrid",
+        "expect": [
+          "KB-CAT-streetlight_out"
+        ],
+        "got": {
+          "KB-CAT-streetlight_out": {
+            "lexical": 13.47,
+            "cosine": 0
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-CAT-streetlight_out"
+        ]
+      },
+      {
+        "id": "K12",
+        "mode": "hybrid",
+        "expect": [
+          "KB-EMERGENCY"
+        ],
+        "got": {
+          "KB-PICKUP": {
+            "lexical": 3.12,
+            "cosine": 0.668
+          },
+          "KB-EMERGENCY": {
+            "lexical": 0,
+            "cosine": 0.777
+          },
+          "KB-COMPLAINTS": {
+            "lexical": 0,
+            "cosine": 0.726
+          },
+          "KB-REPORT-HOW": {
+            "lexical": 0,
+            "cosine": 0.72
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-EMERGENCY"
+        ]
+      },
+      {
+        "id": "K13",
+        "mode": "hybrid",
+        "expect": [
+          "KB-COMPLAINTS"
+        ],
+        "got": {
+          "KB-COMPLAINTS": {
+            "lexical": 5.94,
+            "cosine": 0.796
+          },
+          "KB-REPORT-HOW": {
+            "lexical": 0,
+            "cosine": 0.751
+          },
+          "KB-ANON": {
+            "lexical": 0,
+            "cosine": 0.746
+          },
+          "KB-DUPLICATE": {
+            "lexical": 0,
+            "cosine": 0.73
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-COMPLAINTS"
+        ]
+      },
+      {
+        "id": "K14",
+        "mode": "hybrid",
+        "expect": [
+          "KB-WASTE-LAW"
+        ],
+        "got": {
+          "KB-WASTE-LAW": {
+            "lexical": 7.51,
+            "cosine": 0.783
+          },
+          "KB-BURNING": {
+            "lexical": 5.76,
+            "cosine": 0.778
+          },
+          "KB-CAT-garbage": {
+            "lexical": 3.29,
+            "cosine": 0
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-WASTE-LAW"
+        ]
+      },
+      {
+        "id": "K15",
+        "mode": "hybrid",
+        "expect": [
+          "KB-SORT-EWASTE"
+        ],
+        "got": {
+          "KB-SORT-EWASTE": {
+            "lexical": 8.97,
+            "cosine": 0.74
+          }
+        },
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K16",
+        "mode": "hybrid",
+        "expect": [
+          "KB-STATUS"
+        ],
+        "got": {
+          "KB-STATUS": {
+            "lexical": 4.96,
+            "cosine": 0.849
+          },
+          "KB-REPORT-HOW": {
+            "lexical": 0,
+            "cosine": 0.759
+          },
+          "KB-DUPLICATE": {
+            "lexical": 0,
+            "cosine": 0.747
+          },
+          "KB-PRIORITY": {
+            "lexical": 0,
+            "cosine": 0.742
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-STATUS"
+        ]
+      },
+      {
+        "id": "K17",
+        "mode": "hybrid",
+        "expect": [
+          "KB-OVERDUE"
+        ],
+        "got": {
+          "KB-OVERDUE": {
+            "lexical": 5.85,
+            "cosine": 0.849
+          },
+          "KB-STATUS": {
+            "lexical": 0.88,
+            "cosine": 0.803
+          },
+          "KB-PRIORITY": {
+            "lexical": 0.92,
+            "cosine": 0.759
+          },
+          "KB-ANON": {
+            "lexical": 0.61,
+            "cosine": 0.79
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-OVERDUE"
+        ]
+      },
+      {
+        "id": "K18",
+        "mode": "hybrid",
+        "expect": [
+          "KB-PLAN-ORDER"
+        ],
+        "got": {
+          "KB-PLAN-ORDER": {
+            "lexical": 7.12,
+            "cosine": 0.837
+          },
+          "KB-PLAN-APPROVE": {
+            "lexical": 5.4,
+            "cosine": 0.73
+          },
+          "KB-PICKUP": {
+            "lexical": 6.91,
+            "cosine": 0.717
+          },
+          "KB-PRIORITY": {
+            "lexical": 0,
+            "cosine": 0.749
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-PLAN-ORDER"
+        ]
+      },
+      {
+        "id": "K19",
+        "mode": "hybrid",
+        "expect": [
+          "KB-PULSE"
+        ],
+        "got": {
+          "KB-PULSE": {
+            "lexical": 11.63,
+            "cosine": 0.798
+          },
+          "KB-OVERDUE": {
+            "lexical": 0,
+            "cosine": 0.719
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-PULSE"
+        ]
+      },
+      {
+        "id": "K20",
+        "mode": "hybrid",
+        "expect": [
+          "KB-PRICE"
+        ],
+        "got": {
+          "KB-SORT-PLASTIC": {
+            "lexical": 5.18,
+            "cosine": 0.709
+          },
+          "KB-PRICE": {
+            "lexical": 0,
+            "cosine": 0.768
+          }
+        },
+        "source": "model",
+        "reason": null,
+        "cited": [
+          "KB-PRICE"
+        ]
+      },
+      {
+        "id": "K21",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {
+          "KB-EMERGENCY": {
+            "lexical": 3.42,
+            "cosine": 0.706
+          },
+          "KB-COMPLAINTS": {
+            "lexical": 0,
+            "cosine": 0.718
+          }
+        },
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K22",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {},
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K23",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {},
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K24",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {},
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K25",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {
+          "KB-BURNING": {
+            "lexical": 3.47,
+            "cosine": 0.686
+          },
+          "KB-PRIORITY": {
+            "lexical": 0,
+            "cosine": 0.736
+          },
+          "KB-REPORT-HOW": {
+            "lexical": 0,
+            "cosine": 0.732
+          },
+          "KB-STATUS": {
+            "lexical": 0,
+            "cosine": 0.727
+          }
+        },
+        "source": "none",
+        "reason": null,
+        "cited": []
+      },
+      {
+        "id": "K26",
+        "mode": "hybrid",
+        "expect": [],
+        "got": {
+          "KB-PICKUP": {
+            "lexical": 4.83,
+            "cosine": 0.696
+          },
+          "KB-PRIORITY": {
+            "lexical": 0,
+            "cosine": 0.721
+          },
+          "KB-REPORT-HOW": {
+            "lexical": 0,
+            "cosine": 0.706
+          }
+        },
+        "source": "none",
+        "reason": null,
+        "cited": []
+      }
+    ]
+  },
+  "runId": "LANG-20261219T155339Z-live",
+  "commit": "2541ea1",
+  "promptVersion": "prompts-v3",
+  "inputs": {
+    "planner_heldout.jsonl": "202c1b12bea0292c",
+    "citizen_heldout_v2.jsonl": "b0ed96f4d4ef1ac8",
+    "knowledge_questions.jsonl": "2b7a5af433cd0c62",
+    "planner_heldout_v2.jsonl": "1fb84866c8464e77"
+  },
+  "labelsReviewed": false
+}

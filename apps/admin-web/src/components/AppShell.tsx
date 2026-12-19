@@ -19,6 +19,7 @@ const navItems = [
   { href: '/service-requests', label: 'طلبات الخدمات', icon: 'truck' as const, countKey: 'serviceRequestsOpen' },
   { href: '/work-orders', label: 'أوامر الشغل', icon: 'wrench' as const },
   { href: '/budget', label: 'الميزانية', icon: 'wallet' as const, adminOnly: true },
+  { href: '/citybrain', label: 'CityBrain', icon: 'sparkles' as const, adminOnly: true },
 ];
 
 function nameInitial(name: string): string {

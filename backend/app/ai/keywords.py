@@ -127,6 +127,9 @@ ENGLISH_KEYWORDS: dict[CategoryId, tuple[str, ...]] = {
     CategoryId.other: (),
 }
 
+# Describing words fit many problems ("ماسورة مكسورة", "رصيف مكسور"), so alone they count for less than a noun.
+WEAK_KEYWORDS = {normalize_ar(w) for w in ("مكسور", "كسر", "غرق", "غرقان", "مفتوحه", "مايله", "واقعه", "وقعت", "مقفول")}
+
 DEFAULT_SEVERITY = {
     CategoryId.pothole: Severity.medium,
     CategoryId.open_manhole: Severity.high,
@@ -222,6 +225,16 @@ EMERGENCY_PHRASES = (
     "ريحه غاز",
     "تسريب غاز",
 )
+# A bare, cut or sparking cable can kill: show the safety notice even when nobody is reported hurt.
+LIVE_WIRE = re.compile(
+    r"(?:(?:سلك|اسلاك|كابل|كابلات|كهربا|كهرباء).{0,30}(?:عريان|مكشوف|مقطوع|متدلي|مدلدل|شرر|بيشرر)"
+    r"|(?:عريان|مكشوف|مقطوع).{0,12}(?:سلك|اسلاك|كابل)|(?<![ء-ي])(?:شرر|اتكهرب|بيكهرب|اتصعق))"
+)
+# Someone is bleeding. "دم" alone is too short to match safely, so it needs a possessive or a bite beside it.
+BLEEDING = re.compile(
+    r"(?<![ء-ي])(?:بينزف|بتنزف|نزيف|(?:و)?دم(?:ه|ها|هم|ي)\s+(?:نازل|سايل|بينزل)"
+    r"|عض(?:ه|ها|هم|ت|ته|تها)?\s.{0,40}(?<![ء-ي])(?:و)?دم(?:ه|ها|هم)?(?![ء-ي]))"
+)
 ARABIC_PREFIXES = ("", "و", "ب", "ل", "ال", "وال", "بال", "ف")
 ESCALATE_AR = (
     "مدرسه",
@@ -263,6 +276,8 @@ def _whole_word_match(text: str, phrase: str) -> bool:
 def detect_emergency(description: str) -> bool:
     text = normalize_ar(description)
     text = re.sub(r"[^ء-يa-z0-9]+", " ", text)
+    if LIVE_WIRE.search(text) or BLEEDING.search(text):
+        return True
     padded = f" {text} "
     if any(f" {normalize_ar(phrase)} " in padded for phrase in EMERGENCY_PHRASES):
         return True
@@ -272,10 +287,11 @@ def detect_emergency(description: str) -> bool:
     return any(token == prefix + word for token in tokens for prefix in ARABIC_PREFIXES for word in EMERGENCY_WORDS)
 
 
-def _hits(description: str, category: CategoryId) -> int:
+def _hits(description: str, category: CategoryId) -> float:
     arabic = normalize_ar(description)
     english = arabic
-    arabic_hits = len({normalize_ar(word) for word in ARABIC_KEYWORDS[category] if normalize_ar(word) in arabic})
+    found = {normalize_ar(word) for word in ARABIC_KEYWORDS[category] if normalize_ar(word) in arabic}
+    arabic_hits = sum(0.4 if word in WEAK_KEYWORDS else 1 for word in found)
     english_hits = sum(_whole_word_match(english, word) for word in ENGLISH_KEYWORDS[category])
     return arabic_hits + english_hits
 
@@ -293,7 +309,8 @@ def classify_keywords(description: str, category_hint: CategoryId | None = None)
         score = 0.2 + hits * 3 + (4 if category_hint == category else 0)
         scores.append((category, score))
     total = sum(score for _, score in scores)
-    ranked = sorted(scores, key=lambda item: (-item[1], item[0].value))[:3]
+    # With no match at all, say "other" instead of whichever category comes first in the alphabet.
+    ranked = sorted(scores, key=lambda item: (-item[1], item[0] != CategoryId.other, item[0].value))[:3]
     options = [
         TriageOption(category_id=category, confidence=int(score / total * 100) / 100) for category, score in ranked
     ]

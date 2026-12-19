@@ -1922,5 +1922,577 @@
       "id"
     ],
     "unique_constraints": []
+  },
+  "agent_runs": {
+    "columns": {
+      "actor_id": {
+        "length": 50,
+        "nullable": false,
+        "type": "String"
+      },
+      "completed_at": {
+        "length": null,
+        "nullable": true,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "created_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "district": {
+        "length": 100,
+        "nullable": true,
+        "type": "String"
+      },
+      "id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "idempotency_key": {
+        "length": 100,
+        "nullable": true,
+        "type": "String"
+      },
+      "intent": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "kind": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "parent_run_id": {
+        "length": 40,
+        "nullable": true,
+        "type": "String"
+      },
+      "reason_code": {
+        "length": 60,
+        "nullable": true,
+        "type": "String"
+      },
+      "request": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "request_hash": {
+        "length": 64,
+        "nullable": false,
+        "type": "String"
+      },
+      "result": {
+        "length": null,
+        "nullable": true,
+        "type": "JSON"
+      },
+      "source": {
+        "length": 10,
+        "nullable": false,
+        "type": "String"
+      },
+      "status": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "trace": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "usage": {
+        "length": null,
+        "nullable": true,
+        "type": "JSON"
+      }
+    },
+    "foreign_keys": [],
+    "indexes": [
+      {
+        "columns": [
+          "created_at"
+        ],
+        "name": "idx_agent_run_created",
+        "unique": false
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "unique_constraints": [
+      [
+        "actor_id",
+        "idempotency_key"
+      ]
+    ]
+  },
+  "agent_tasks": {
+    "columns": {
+      "budget_used": {
+        "length": null,
+        "nullable": true,
+        "type": "JSON"
+      },
+      "completed_at": {
+        "length": null,
+        "nullable": true,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "context_version": {
+        "length": null,
+        "nullable": false,
+        "type": "Integer"
+      },
+      "created_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "failure_code": {
+        "length": 60,
+        "nullable": true,
+        "type": "String"
+      },
+      "id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "parent_task_id": {
+        "length": 40,
+        "nullable": true,
+        "type": "String"
+      },
+      "provenance": {
+        "length": 10,
+        "nullable": false,
+        "type": "String"
+      },
+      "result": {
+        "length": null,
+        "nullable": true,
+        "type": "JSON"
+      },
+      "role": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "run_id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "status": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "run_id",
+        "referred": "id",
+        "table": "agent_runs"
+      }
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "run_id"
+        ],
+        "name": "idx_agent_task_run",
+        "unique": false
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "unique_constraints": []
+  },
+  "agent_messages": {
+    "columns": {
+      "body": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "context_version": {
+        "length": null,
+        "nullable": false,
+        "type": "Integer"
+      },
+      "created_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "evidence_refs": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "message_type": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "recipient": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "run_id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "sender": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "snapshot_fingerprint": {
+        "length": 64,
+        "nullable": true,
+        "type": "String"
+      },
+      "task_id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "run_id",
+        "referred": "id",
+        "table": "agent_runs"
+      }
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "run_id"
+        ],
+        "name": "idx_agent_message_run",
+        "unique": false
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "unique_constraints": []
+  },
+  "agent_plans": {
+    "columns": {
+      "artifact_hashes": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "body": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "created_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "decided_at": {
+        "length": null,
+        "nullable": true,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "decided_by": {
+        "length": 50,
+        "nullable": true,
+        "type": "String"
+      },
+      "decision_comment": {
+        "length": 500,
+        "nullable": true,
+        "type": "String"
+      },
+      "decision_key": {
+        "length": 100,
+        "nullable": true,
+        "type": "String"
+      },
+      "district": {
+        "length": 100,
+        "nullable": false,
+        "type": "String"
+      },
+      "expires_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "is_simulation": {
+        "length": null,
+        "nullable": false,
+        "type": "Boolean"
+      },
+      "lineage_id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "parent_plan_id": {
+        "length": 40,
+        "nullable": true,
+        "type": "String"
+      },
+      "revision": {
+        "length": null,
+        "nullable": false,
+        "type": "Integer"
+      },
+      "run_id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "selected_policy": {
+        "length": 30,
+        "nullable": true,
+        "type": "String"
+      },
+      "service_date": {
+        "length": 10,
+        "nullable": false,
+        "type": "String"
+      },
+      "snapshot": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "snapshot_fingerprint": {
+        "length": 64,
+        "nullable": false,
+        "type": "String"
+      },
+      "status": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "version": {
+        "length": null,
+        "nullable": false,
+        "type": "Integer"
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "run_id",
+        "referred": "id",
+        "table": "agent_runs"
+      }
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "district",
+          "status"
+        ],
+        "name": "idx_agent_plan_district",
+        "unique": false
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "unique_constraints": [
+      [
+        "lineage_id",
+        "revision"
+      ]
+    ]
+  },
+  "agent_events": {
+    "columns": {
+      "advisory": {
+        "length": null,
+        "nullable": true,
+        "type": "JSON"
+      },
+      "attempts": {
+        "length": null,
+        "nullable": false,
+        "type": "Integer"
+      },
+      "department_id": {
+        "length": 100,
+        "nullable": true,
+        "type": "String"
+      },
+      "detected_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "district": {
+        "length": 100,
+        "nullable": true,
+        "type": "String"
+      },
+      "entity_id": {
+        "length": 50,
+        "nullable": false,
+        "type": "String"
+      },
+      "event_key": {
+        "length": 200,
+        "nullable": false,
+        "type": "String"
+      },
+      "event_type": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "evidence": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "run_id": {
+        "length": 40,
+        "nullable": true,
+        "type": "String"
+      },
+      "source": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "status": {
+        "length": 20,
+        "nullable": false,
+        "type": "String"
+      },
+      "synthetic": {
+        "length": null,
+        "nullable": false,
+        "type": "Boolean"
+      },
+      "updated_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      }
+    },
+    "foreign_keys": [],
+    "indexes": [],
+    "primary_key": [
+      "id"
+    ],
+    "unique_constraints": [
+      [
+        "event_key"
+      ]
+    ]
+  },
+  "assistant_conversations": {
+    "columns": {
+      "created_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "draft_version": {
+        "length": null,
+        "nullable": false,
+        "type": "Integer"
+      },
+      "expires_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      },
+      "id": {
+        "length": 40,
+        "nullable": false,
+        "type": "String"
+      },
+      "owner_id": {
+        "length": 50,
+        "nullable": false,
+        "type": "String"
+      },
+      "state": {
+        "length": null,
+        "nullable": false,
+        "type": "JSON"
+      },
+      "submitted_report_id": {
+        "length": 50,
+        "nullable": true,
+        "type": "String"
+      },
+      "updated_at": {
+        "length": null,
+        "nullable": false,
+        "timezone": false,
+        "type": "DateTime"
+      }
+    },
+    "foreign_keys": [
+      {
+        "column": "owner_id",
+        "referred": "id",
+        "table": "profiles"
+      }
+    ],
+    "indexes": [
+      {
+        "columns": [
+          "owner_id"
+        ],
+        "name": "idx_assistant_conversation_owner",
+        "unique": false
+      }
+    ],
+    "primary_key": [
+      "id"
+    ],
+    "unique_constraints": []
   }
 }

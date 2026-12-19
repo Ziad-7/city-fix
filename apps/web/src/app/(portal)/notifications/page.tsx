@@ -1,9 +1,12 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import type { AppNotification } from '@/domain/types';
 import { useTr } from '@/i18n';
 import { usePageTitle } from '@/lib/usePageTitle';
+import { API_MODE } from '@/services';
+import { listStaffMessages, type StaffMessage } from '@/services/api/knowledge';
 import { useNotifications, useUnreadCount } from '@/store/useNotifications';
 import { Icon } from '@/ui/Icon';
 import { StateMessage } from '@/ui/StateMessage';
@@ -19,6 +22,20 @@ export default function NotificationsPage() {
   const markAllRead = useNotifications((s) => s.markAllRead);
   const unread = useUnreadCount();
   usePageTitle(tr('الإشعارات', 'Notifications'));
+  const [messages, setMessages] = useState<StaffMessage[]>([]);
+  const [messagesFailed, setMessagesFailed] = useState(false);
+
+  useEffect(() => {
+    if (API_MODE !== 'api') return;
+    let live = true;
+    listStaffMessages().then(
+      (rows) => live && setMessages(rows),
+      () => live && setMessagesFailed(true),
+    );
+    return () => {
+      live = false;
+    };
+  }, []);
 
   const open = (n: AppNotification) => {
     markRead(n.id);
@@ -38,7 +55,22 @@ export default function NotificationsPage() {
           </button>
         ) : null}
       </div>
-      {items.length === 0 ? (
+      {messagesFailed ? <p className="a-err" role="alert">{tr('مقدرناش نحمّل رسائل الحي. حدّث الصفحة.', "We couldn't load the district's messages. Refresh the page.")}</p> : null}
+      {messages.length > 0 ? (
+        <section className="w-sec" aria-labelledby="t-msgs" data-testid="staff-messages">
+          <h2 className="w-h2" id="t-msgs">{tr('رسائل من الحي', 'Messages from the district')}</h2>
+          <ul className="n-list">
+            {messages.map((m) => (
+              <li key={m.id} className="ftc-card" style={{ padding: 14 }}>
+                <b>{m.title}</b>
+                <p style={{ margin: '4px 0', whiteSpace: 'pre-wrap' }}>{m.body}</p>
+                <span className="w-m">{relativeTime(m.createdAt)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {items.length === 0 && messages.length > 0 ? null : items.length === 0 ? (
         <StateMessage
           icon="bell"
           title={tr('مفيش إشعارات لسه', 'No notifications yet')}

@@ -55,6 +55,7 @@ export async function http<T>(
   method: 'GET' | 'POST' | 'PATCH' | 'PUT',
   path: string,
   body?: unknown,
+  extraHeaders?: Record<string, string>,
 ): Promise<T | undefined> {
   let res: Response;
   try {
@@ -65,6 +66,7 @@ export async function http<T>(
         Accept: 'application/json',
         'Accept-Language': 'ar',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...(extraHeaders ?? {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
     });
